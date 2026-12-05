@@ -1,6 +1,6 @@
-import type { QueryExecution } from "@periplo/core/api";
-import type { GridStatusInput } from "@periplo/core/grid";
-import type { StatusBarProps } from "@periplo/core/ui";
+import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
+import type { GridStatusInput } from "@massivedatascope/loom-front/grid";
+import type { StatusBarProps } from "@massivedatascope/loom-front/ui";
 import type { TranslationKey } from "../i18n";
 
 /** The `StatusBar` tone for a settled query; states outside this map (idle, in flight) read as neutral. */

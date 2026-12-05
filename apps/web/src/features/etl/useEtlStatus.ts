@@ -13,7 +13,7 @@ export function useEtlStatus(dependencies: Dependencies): Loadable<EtlStatus> {
   useEffect(() => {
     const abort = new AbortController();
     client
-      .GET("/etl/status", { signal: abort.signal })
+      .api.GET("/etl/status", { signal: abort.signal })
       .then(({ data }) => {
         if (!data) throw new Error("The ETL status response was empty");
         setStatus({ kind: "ready", value: data });

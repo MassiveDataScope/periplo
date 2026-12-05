@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@periplo/core/ui";
+import { Button } from "@massivedatascope/loom-front/ui";
 import type { JoinSql } from "./join-model";
 import styles from "./JoinWorkspace.module.css";
 

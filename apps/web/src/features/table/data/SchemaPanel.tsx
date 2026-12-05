@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TypeBadge, type TypeFamily } from "@periplo/core/ui";
+import { Icon, TypeBadge, type TypeFamily } from "@massivedatascope/loom-front/ui";
 import type { TableDetail } from "../../../api/table-facts";
 import type { TranslationKey } from "../../../i18n";
 import { describeColumns, familyCounts, formatShare, type SchemaColumn, type TableStats } from "./schema-model";

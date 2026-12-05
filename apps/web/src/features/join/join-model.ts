@@ -1,4 +1,4 @@
-import { isIdentifierName, typeFamily } from "@periplo/core/ui";
+import { Column, ColumnType } from "@massivedatascope/loom-front/ui";
 import { qualifiedName, quoteIdentifier } from "../../api/sql";
 
 export interface JoinColumn {
@@ -50,7 +50,7 @@ const JOIN_ROWS = 1000;
 
 /** Joining across families compares values that can never be equal, or forces a silent cast. */
 export function canPair(leftType: string, rightType: string): boolean {
-  return typeFamily(leftType) === typeFamily(rightType);
+  return ColumnType.parse(leftType).isSameFamily(ColumnType.parse(rightType));
 }
 
 /** `customer_id` on one side, `id` on a table called `customer(s)` on the other. */
@@ -80,7 +80,7 @@ function rankPair(mine: JoinColumn, theirs: JoinColumn, left: JoinTable, right: 
   if (!canPair(mine.type, theirs.type)) return null;
   if (namesTable(mine.name, right.table) && (sameName(theirs.name, mine.name) || sameName(theirs.name, "id"))) return "owned-by-added";
   if (namesTable(theirs.name, left.table) && (sameName(mine.name, theirs.name) || sameName(mine.name, "id"))) return "owned-by-earlier";
-  if (sameName(mine.name, theirs.name) && isIdentifierName(mine.name)) return "shared-name";
+  if (sameName(mine.name, theirs.name) && new Column(mine.name, ColumnType.parse(mine.type)).isIdentifier) return "shared-name";
   return null;
 }
 

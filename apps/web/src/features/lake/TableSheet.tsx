@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import type { LastQuery } from "../../app/preferences";
 import { href } from "../../app/routes";

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
 import { MAX_CATALOG_WIDTH, MIN_CATALOG_WIDTH, usePreferences, type PreferencesStore } from "../../app/preferences";
 import { useMediaQuery } from "../../app/useMediaQuery";
 import { useScrollRestoration } from "./useScrollRestoration";

@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Dialog } from "@periplo/core/ui";
+import { Button, Dialog } from "@massivedatascope/loom-front/ui";
 import { FacetListbox } from "./FacetListbox";
 import type { FacetMenuSpec } from "./FacetMenu";
 import styles from "./EtlFilters.module.css";

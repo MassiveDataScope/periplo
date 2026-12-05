@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { TitleMark } from "@periplo/core/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import { href } from "../../app/routes";
 import { formatCount } from "../../i18n/format";
 import { buildExplorerTree, flattenDatabases, type Catalog } from "../catalog-tree/catalog-model";

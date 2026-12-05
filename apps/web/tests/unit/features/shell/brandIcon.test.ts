@@ -6,7 +6,7 @@ import { SMALL_LOGO } from "../../../../src/features/shell/Logo";
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 const favicon = read("../../../../public/favicon.svg");
 const docsLogo = read("../../../../../../docs/_static/logo.svg");
-const tokens = read("../../../../../../packages/core/src/ui/tokens.css");
+const tokens = read("../../../../src/brand/tokens.css");
 
 /** The light and dark values of a `light-dark()` token. */
 function token(name: string): [string, string] {

@@ -1,4 +1,4 @@
-import { TYPE_FAMILIES, typeFamily } from "@periplo/core/ui";
+import { ColumnType, TYPE_FAMILIES } from "@massivedatascope/loom-front/ui";
 import styles from "./Fingerprint.module.css";
 
 /**
@@ -6,7 +6,7 @@ import styles from "./Fingerprint.module.css";
  * Tables become recognisable before their names are read. Decorative; the column count is said in text beside it.
  */
 export function Fingerprint({ types }: { types: readonly string[] }) {
-  const families = types.map(typeFamily);
+  const families = types.map((type) => ColumnType.parse(type).family);
   return (
     <span aria-hidden="true" className={styles.strip}>
       {TYPE_FAMILIES.map((family) => {

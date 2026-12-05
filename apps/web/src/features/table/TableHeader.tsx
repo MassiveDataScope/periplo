@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TitleMark } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import { leaveOnClick } from "../../app/leave";
 import { href, type Route } from "../../app/routes";
 import type { Crumb } from "../lake/crumbs";

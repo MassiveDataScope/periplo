@@ -1,6 +1,6 @@
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { StatusSwatch } from "@periplo/core/ui";
+import { StatusSwatch } from "@massivedatascope/loom-front/ui";
 import { href } from "../../app/routes";
 import { formatClock } from "../../i18n/format";
 import { DayTrack, spanStyle } from "./DayTrack";

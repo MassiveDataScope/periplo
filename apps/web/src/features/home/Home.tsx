@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState, Icon, TitleMark } from "@periplo/core/ui";
+import { EmptyState, Icon } from "@massivedatascope/loom-front/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import type { Brand } from "../../app/brand";
 import type { Dependencies } from "../../app/dependencies";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";

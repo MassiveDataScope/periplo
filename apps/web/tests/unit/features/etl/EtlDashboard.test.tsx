@@ -128,7 +128,7 @@ function renderDashboard(partial: Omit<EtlList, "running" | "running_truncated">
   const POST = vi.fn().mockResolvedValue({ data: { ...etlC, schedule_inactive: false } });
   render(
     <I18nextProvider i18n={i18n}>
-      <ListedDashboard dependencies={{ client: { GET, POST } } as unknown as Dependencies} status={status} />
+      <ListedDashboard dependencies={{ client: { api: { GET, POST } } } as unknown as Dependencies} status={status} />
     </I18nextProvider>,
   );
   return { GET, POST };
@@ -591,7 +591,7 @@ describe("EtlDashboard polling", () => {
     });
     render(
       <I18nextProvider i18n={i18n}>
-        <ListedDashboard dependencies={{ client: { GET, POST: vi.fn() } } as unknown as Dependencies} status={enabled} />
+        <ListedDashboard dependencies={{ client: { api: { GET, POST: vi.fn() } } } as unknown as Dependencies} status={enabled} />
       </I18nextProvider>,
     );
     await act(async () => {

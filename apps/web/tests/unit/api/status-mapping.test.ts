@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, type QueryExecution } from "@periplo/core/api";
-import type { ErrorNoticeProps } from "@periplo/core/ui";
+import { type QueryExecution } from "@massivedatascope/loom-front/arrow";
+import { ApiError } from "@massivedatascope/loom-front/core";
+import type { ErrorNoticeProps } from "@massivedatascope/loom-front/ui";
 import { toGridStatus } from "../../../src/api/status-mapping";
 
 const error = (code: string) => new ApiError({ status: 0, code, message: `because ${code}` });

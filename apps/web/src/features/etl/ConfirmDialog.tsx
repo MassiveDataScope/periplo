@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import { useTranslation } from "react-i18next";
-import { Button, Dialog, ErrorNotice } from "@periplo/core/ui";
+import { Button, Dialog, ErrorNotice } from "@massivedatascope/loom-front/ui";
 import styles from "./ConfirmDialog.module.css";
 
 interface ConfirmDialogProps {

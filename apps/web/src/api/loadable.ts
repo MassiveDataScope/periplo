@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 
 export type Loadable<T> =
   | { readonly kind: "loading" }

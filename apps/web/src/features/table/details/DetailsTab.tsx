@@ -1,6 +1,6 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TypeBadge, typeFamily, type IconName } from "@periplo/core/ui";
+import { ColumnType, Icon, type IconName, TypeBadge } from "@massivedatascope/loom-front/ui";
 import { qualifiedName } from "../../../api/sql";
 import { formatAge, formatCount } from "../../../i18n/format";
 import type { TableStats } from "../data/schema-model";
@@ -64,7 +64,7 @@ export function DetailsTab({ detail, stats, history, links }: DetailsTabProps) {
                 const field = detail.fields.find((candidate) => candidate.name === name);
                 return (
                   <li key={name}>
-                    {field ? <TypeBadge family={typeFamily(field.type)} /> : null}
+                    {field ? <TypeBadge family={ColumnType.parse(field.type).family} /> : null}
                     <code>{name}</code>
                     <span className={styles.muted}>{field?.type}</span>
                   </li>

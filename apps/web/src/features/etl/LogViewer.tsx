@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent, type MutableRefObject } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Progress } from "@periplo/core/ui";
+import { ErrorNotice, Progress } from "@massivedatascope/loom-front/ui";
 import { pad } from "./two-digits";
 import type { LogEntry, LogsState } from "./useLogs";
 import styles from "./LogViewer.module.css";
+import { ApiError } from "@massivedatascope/loom-front/core";
 
 /** `0` reads as "All" (no floor); the other two mirror the server's `min_level`. */
 export type MinLevel = 0 | 30 | 40;
@@ -296,7 +297,7 @@ export function LogViewer({ logs, q, onQueryChange, minLevel, onMinLevelChange, 
 
   if (logs.status === "loading") return <Progress label={t("etl.logs.loading")} />;
   if (logs.status === "failed")
-    return <ErrorNotice title={t("etl.logs.loadFailed")} error={logs.error ?? { code: "unexpected", message: t("etl.upstreamFallback") }} />;
+    return <ErrorNotice title={t("etl.logs.loadFailed")} error={logs.error ?? new ApiError({ status: 0, code: "unexpected", message: t("etl.upstreamFallback") })} />;
 
   const showJump = live && !pinnedView && newSince > 0;
 

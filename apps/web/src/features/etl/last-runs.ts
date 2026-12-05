@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import { statusOf } from "./run-state";
 import type { FlowRun } from "./useEtl";
 import type { UsualDuration } from "./usual-duration";

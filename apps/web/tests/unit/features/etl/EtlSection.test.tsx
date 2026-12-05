@@ -44,7 +44,7 @@ describe("useEtlSection", () => {
       waiting_since: "2026-10-07T06:00:00Z",
     };
     const GET = vi.fn().mockResolvedValue({ data: { etls: [kept, gone], summary, running: [stuck], running_truncated: false } });
-    const dependencies = { client: { GET } } as unknown as Dependencies;
+    const dependencies = { client: { api: { GET } } } as unknown as Dependencies;
     const { result } = renderHook(() => useEtlSection(dependencies, { kind: "etl" }, status));
     await waitFor(() => expect(result.current?.list.kind).toBe("ready"));
     const section = result.current;

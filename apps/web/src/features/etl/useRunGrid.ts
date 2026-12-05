@@ -41,7 +41,7 @@ export function useRunGrid(dependencies: Dependencies, name: string, limit = 20)
     const abort = new AbortController();
     const fetchGrid = () => {
       client
-        .GET("/etl/{name}/grid", { params: { path: { name }, query: { limit } }, signal: abort.signal })
+        .api.GET("/etl/{name}/grid", { params: { path: { name }, query: { limit } }, signal: abort.signal })
         .then(({ data }) => {
           if (!data) throw new Error("The grid response was empty");
           setStored({ name, grid: { kind: "ready", value: data } });

@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { StepState } from "../run-state";
 import type { GapAction } from "./condense";
 import type { FoldState } from "./folding";

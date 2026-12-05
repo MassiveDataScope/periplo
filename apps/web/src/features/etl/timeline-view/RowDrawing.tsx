@@ -1,4 +1,4 @@
-import { StatusSwatch, type ExecutionStatus } from "@periplo/core/ui";
+import { StatusSwatch, type ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { RowBar, TimelineRow } from "../timeline/rows";
 import type { StripSegment } from "../timeline/strip";
 import { rowStatus } from "./row-status";

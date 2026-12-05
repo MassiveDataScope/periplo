@@ -129,7 +129,7 @@ const firstList: EtlList = {
   summary: { running: 1, failed_24h: 1, completed_24h: 0, history, history_7d: { ...history, interval: "1d" } },
 };
 
-const dependencies = { client: { GET: vi.fn(), POST: vi.fn() } } as unknown as Dependencies;
+const dependencies = { client: { api: { GET: vi.fn(), POST: vi.fn() } } } as unknown as Dependencies;
 const noop = (): void => undefined;
 
 function panel(list: EtlList) {

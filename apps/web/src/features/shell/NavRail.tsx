@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Icon, type IconName, type Theme } from "@periplo/core/ui";
+import { Icon, type IconName, type Theme } from "@massivedatascope/loom-front/ui";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { isEtlRoute } from "../../app/etl-routes";
 import { href, type Route } from "../../app/routes";

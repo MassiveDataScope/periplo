@@ -1,6 +1,6 @@
 import { useId, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Dialog, Icon } from "@periplo/core/ui";
+import { Button, Dialog, Icon } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { href } from "../../app/routes";

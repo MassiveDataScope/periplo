@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice } from "@periplo/core/ui";
+import { ErrorNotice } from "@massivedatascope/loom-front/ui";
 import { href } from "../../app/routes";
 import { archiveWarning } from "./archive";
 import { ArchivedWhen, ArchiveWarningText } from "./ArchiveWords";

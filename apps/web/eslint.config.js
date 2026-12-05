@@ -22,26 +22,15 @@ export default tseslint.config(
     files: ["src/**/*.tsx"],
   },
   {
-    // The core is consumed only through its public entry points.
-    rules: {
-      "@typescript-eslint/no-restricted-imports": [
-        "error",
-        {
-          patterns: [{ group: ["@periplo/core/src/*", "**/packages/core/**"], message: "Import @periplo/core through its exported subpaths only." }],
-        },
-      ],
-    },
-  },
-  {
-    // Screens compose the core; decoding, HTTP parsing and virtualization live and are tested there, once.
+    // Screens compose loom-front; decoding, HTTP parsing and virtualization live and are tested there, once.
     files: ["src/features/**", "src/app/**"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
         "error",
         {
           patterns: [
-            { group: ["@periplo/core/src/*", "**/packages/core/**"], message: "Import @periplo/core through its exported subpaths only." },
-            { group: ["apache-arrow", "@tanstack/*", "openapi-fetch"], message: "Screens use @periplo/core instead of these libraries." },
+            { group: ["@massivedatascope/loom-front/dist/*"], message: "Import loom-front through its exported subpaths only." },
+            { group: ["apache-arrow", "@tanstack/*", "openapi-fetch"], message: "Screens use @massivedatascope/loom-front instead of these libraries." },
           ],
         },
       ],

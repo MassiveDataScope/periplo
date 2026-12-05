@@ -21,7 +21,7 @@ function fakeClient(options: { respectAbort?: boolean } = {}) {
   const respectAbort = options.respectAbort ?? true;
   const gets: Array<{ path: string; database: string; table: string; signal?: AbortSignal }> = [];
   const gates: Array<{ key: string; gate: ReturnType<typeof deferred<{ data: unknown }>> }> = [];
-  const client = {
+  const client = { api: {
     GET: vi.fn((path: string, init: FakeGetInit) => {
       const { database, table } = init.params.path;
       const gateKey = `${path}:${database}.${table}`;
@@ -31,7 +31,7 @@ function fakeClient(options: { respectAbort?: boolean } = {}) {
       if (respectAbort && init.signal) init.signal.addEventListener("abort", () => gate.reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
       return gate.promise;
     }),
-  } as unknown as PeriploClient;
+  } } as unknown as PeriploClient;
   return {
     client,
     gets,

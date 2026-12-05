@@ -1,4 +1,4 @@
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dependencies } from "../../app/dependencies";
 import { asApiError, isAbort, type Loadable } from "../../api/loadable";
@@ -59,7 +59,7 @@ export function useEtlList(
     // The next poll is asked only once this one has answered, so a slow answer can never land after a newer one.
     const fetchList = () => {
       client
-        .GET("/etl", { signal: abort.signal })
+        .api.GET("/etl", { signal: abort.signal })
         .then(({ data }) => {
           // An answer to an effect already cleaned up (a reload, the tab hidden) is not shown.
           if (abort.signal.aborted) return;
@@ -130,10 +130,10 @@ type Client = Dependencies["client"];
 
 /** The one request for each change to an ETL: every hook that makes one sends it from here. */
 export const etlChange = {
-  resume: (client: Client, name: string) => client.POST("/etl/{name}/schedule/resume", { params: { path: { name } } }),
-  pause: (client: Client, name: string) => client.POST("/etl/{name}/schedule/pause", { params: { path: { name } } }),
-  archive: (client: Client, name: string) => client.POST("/etl/{name}/archive", { params: { path: { name } }, body: {} }),
-  restore: (client: Client, name: string) => client.POST("/etl/{name}/restore", { params: { path: { name } } }),
+  resume: (client: Client, name: string) => client.api.POST("/etl/{name}/schedule/resume", { params: { path: { name } } }),
+  pause: (client: Client, name: string) => client.api.POST("/etl/{name}/schedule/pause", { params: { path: { name } } }),
+  archive: (client: Client, name: string) => client.api.POST("/etl/{name}/archive", { params: { path: { name } }, body: {} }),
+  restore: (client: Client, name: string) => client.api.POST("/etl/{name}/restore", { params: { path: { name } } }),
 };
 
 /** Resumes or pauses one deployment's schedule; `onChanged` once the orchestrator has answered. */
@@ -177,10 +177,10 @@ export function useRunControl(
   const { client } = dependencies;
   const { pending, error, make, reset } = useChange(onChanged);
   const cancel = useCallback(
-    (force: boolean) => make(() => client.POST("/etl/runs/{id}/cancel", { params: { path: { id: runId } }, body: { force } })),
+    (force: boolean) => make(() => client.api.POST("/etl/runs/{id}/cancel", { params: { path: { id: runId } }, body: { force } })),
     [client, make, runId],
   );
-  const retry = useCallback(() => make(() => client.POST("/etl/runs/{id}/retry", { params: { path: { id: runId } } })), [client, make, runId]);
+  const retry = useCallback(() => make(() => client.api.POST("/etl/runs/{id}/retry", { params: { path: { id: runId } } })), [client, make, runId]);
   return { pending, error, cancel, retry, reset };
 }
 
@@ -197,7 +197,7 @@ export function useCancelRuns(
     async (runIds: readonly string[]): Promise<readonly string[]> => {
       setPending(true);
       setFailed([]);
-      const outcomes = await Promise.allSettled(runIds.map((id) => client.POST("/etl/runs/{id}/cancel", { params: { path: { id } }, body: { force: false } })));
+      const outcomes = await Promise.allSettled(runIds.map((id) => client.api.POST("/etl/runs/{id}/cancel", { params: { path: { id } }, body: { force: false } })));
       const refused = runIds.filter((_, index) => outcomes[index]?.status !== "fulfilled");
       setFailed(refused);
       setPending(false);
@@ -244,7 +244,7 @@ export function useEtlRuns(
     const abort = new AbortController();
     const fetchRuns = () => {
       client
-        .GET("/etl/{name}/runs", { params: { path: { name }, query: { limit } }, signal: abort.signal })
+        .api.GET("/etl/{name}/runs", { params: { path: { name }, query: { limit } }, signal: abort.signal })
         .then(({ data }) => {
           if (!data) throw new Error("The run list response was empty");
           setStored({ name, runs: { kind: "ready", value: data.runs } });
@@ -298,7 +298,7 @@ export function useRun(
     const abort = new AbortController();
     const fetchRun = () => {
       client
-        .GET("/etl/runs/{id}", { params: { path: { id } }, signal: abort.signal })
+        .api.GET("/etl/runs/{id}", { params: { path: { id } }, signal: abort.signal })
         .then(({ data }) => {
           if (!data) throw new Error("The run response was empty");
           setStored({ id, run: { kind: "ready", value: data } });

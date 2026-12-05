@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Icon, TitleMark } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import { formatAge } from "../../i18n/format";
 import type { Etl } from "./useEtl";
 import { MINUTE_MS, useNow } from "./useNow";

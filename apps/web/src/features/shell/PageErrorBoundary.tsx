@@ -1,8 +1,9 @@
 import { Component, useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice } from "@periplo/core/ui";
+import { ErrorNotice } from "@massivedatascope/loom-front/ui";
 import { href } from "../../app/routes";
 import styles from "./PageErrorBoundary.module.css";
+import { ApiError } from "@massivedatascope/loom-front/core";
 
 interface PageErrorBoundaryProps {
   /** The view on screen: moving to another one starts over, so one broken view does not stick to the next. */
@@ -70,8 +71,8 @@ function ViewFailed({ label, homeLink, thrown, onRetry }: ViewFailedProps) {
   }, []);
   const error =
     thrown instanceof Error && thrown.message !== ""
-      ? { code: thrown.name, message: thrown.message }
-      : { code: "render_failed", message: t("shell.viewFailedUnknown") };
+      ? new ApiError({ status: 0, code: thrown.name, message: thrown.message })
+      : new ApiError({ status: 0, code: "render_failed", message: t("shell.viewFailedUnknown") });
   return (
     <section ref={regionRef} tabIndex={-1} aria-label={label} className={styles.failed}>
       <ErrorNotice title={label} error={error} onRetry={onRetry} retryLabel={t("shell.tryAgain")} />

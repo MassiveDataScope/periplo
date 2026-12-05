@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { AttentionReason, StuckRun } from "./attention";
 import { etlEntry, type AttentionLine, type RunsNow } from "./etl-groups";
 import type { Etl } from "./useEtl";

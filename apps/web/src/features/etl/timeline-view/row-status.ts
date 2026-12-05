@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { TimelineRow } from "../timeline/rows";
 import { EXECUTION_STATUSES, worstStatus, type StatusSummary } from "../timeline/statuses";
 

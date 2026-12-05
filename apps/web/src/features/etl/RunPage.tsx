@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Progress, StatusBar, TitleMark, type ExecutionStatus, type StatusBarProps } from "@periplo/core/ui";
+import { ErrorNotice, Progress, StatusBar, type ExecutionStatus, type StatusBarProps } from "@massivedatascope/loom-front/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import type { Loadable } from "../../api/loadable";
 import type { components } from "../../api/schema";
 import type { Dependencies } from "../../app/dependencies";

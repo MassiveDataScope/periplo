@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { TranslationKey } from "../../i18n";
 import { attentionReason, missedRun, newestFinished, stuckRun, type AttentionFacts, type AttentionReason, type Finished } from "./attention";
 import { expectsSchedule, type FacetConfigs } from "./facets";

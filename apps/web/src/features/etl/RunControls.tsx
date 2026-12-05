@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@periplo/core/ui";
+import { Button } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { CancelRunDialog, ForceCancelRunDialog, RetryRunDialog } from "./RunControlDialogs";
 import { cancelOffer, canRetry } from "./run-control";

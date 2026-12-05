@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { href, navigate, parseRoute, type Route } from "../../app/routes";
 import { buildExplorerTree, tableKey, type Catalog, type ExplorerDatabase, type ExplorerGroup } from "./catalog-model";

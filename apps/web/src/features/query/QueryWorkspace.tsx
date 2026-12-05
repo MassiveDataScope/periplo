@@ -1,10 +1,10 @@
 import { useSyncExternalStore, type Ref } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { useQuerySession } from "@periplo/core/api/react";
-import type { QueryExecution } from "@periplo/core/api";
-import { ResultsGrid } from "@periplo/core/grid";
-import { Button, ButtonLink, ErrorNotice, Panel, StatusBar, type StatusItem } from "@periplo/core/ui";
+import { useQuerySession } from "@massivedatascope/loom-front/react";
+import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
+import { ResultsGrid } from "@massivedatascope/loom-front/grid";
+import { Button, ButtonLink, ErrorNotice, Panel, StatusBar, type StatusItem } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { href } from "../../app/routes";
 import { isBusy, STATE_LABELS, toGridStatus, toneOf } from "../../api/status-mapping";
@@ -73,7 +73,7 @@ export function QueryWorkspace({ dependencies, editorRef, catalog, sql, onSqlCha
       </Panel>
 
       <StatusBar label={t("data.queryStatus")} tone={toneOf(state)} items={statusItems(state, rowsOnScreen, t, i18n.language)} />
-      {state.kind === "failed" ? <ErrorNotice title={t("data.queryFailed")} error={state.error} onRetry={state.error.retryable ? runQuery : undefined} /> : null}
+      {state.kind === "failed" ? <ErrorNotice title={t("data.queryFailed")} error={state.error} onRetry={state.error.isRetryable ? runQuery : undefined} /> : null}
 
       <Panel title={t("query.results")} className={styles.results} flush>
         {buffer ? <ResultsGrid buffer={buffer} status={toGridStatus(state)} framed={false} /> : null}

@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Icon, Progress, StatusSwatch } from "@periplo/core/ui";
+import { ErrorNotice, Icon, Progress, StatusSwatch } from "@massivedatascope/loom-front/ui";
 import type { Loadable } from "../../api/loadable";
 import { href } from "../../app/routes";
 import { formatAge } from "../../i18n/format";

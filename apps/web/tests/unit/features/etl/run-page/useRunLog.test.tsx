@@ -32,7 +32,7 @@ function fakeDependencies() {
     const entries = scoped.slice(-init.params.query.limit);
     return Promise.resolve({ data: { entries, next: entries.at(-1)?.timestamp ?? null, truncated: entries.length === init.params.query.limit } });
   });
-  return { GET, dependencies: { client: { GET } } as unknown as Dependencies };
+  return { GET, dependencies: { client: { api: { GET } } } as unknown as Dependencies };
 }
 
 const options = (overrides: Partial<RunLogOptions> = {}): RunLogOptions => ({
@@ -109,7 +109,7 @@ describe("useRunLog", () => {
       const entries = after === undefined ? scoped.slice(-limit) : scoped.filter((entry) => entry.timestamp >= after).slice(0, limit);
       return Promise.resolve({ data: { entries, next: entries.at(-1)?.timestamp ?? after ?? null, truncated: entries.length === limit } });
     });
-    const dependencies = { client: { GET } } as unknown as Dependencies;
+    const dependencies = { client: { api: { GET } } } as unknown as Dependencies;
     const { result, rerender } = renderHook((current: RunLogOptions) => useRunLog(dependencies, current), {
       initialProps: options({ terminal: false, taskRunIds: [] }),
     });

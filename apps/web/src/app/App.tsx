@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Progress, applyTheme, getStoredTheme, type Theme } from "@periplo/core/ui";
+import { ErrorNotice, Progress, type Theme } from "@massivedatascope/loom-front/ui";
+import { periploTheme } from "./theme";
 import { CatalogTree } from "../features/catalog-tree/CatalogTree";
 import { tableKey } from "../features/catalog-tree/catalog-model";
 import { useCatalogData } from "../features/catalog-tree/useCatalogData";
@@ -65,7 +66,7 @@ export function App({ dependencies, preferences }: AppProps) {
   const editorRef = useRef<QueryEditorHandle>(null);
   const shellRef = useRef<ShellHandle>(null);
   const [sql, setSql] = useState("");
-  const [theme, setTheme] = useState<Theme>(getStoredTheme);
+  const [theme, setTheme] = useState<Theme>(() => periploTheme.load());
   const palette = useRef<CommandPaletteHandle>(null);
 
   // Without the integration the ETL routes do not exist: anyone landing on one goes Home.
@@ -182,7 +183,7 @@ export function App({ dependencies, preferences }: AppProps) {
             theme={theme}
             brand={BRAND}
             onThemeToggle={() => {
-              applyTheme(NEXT_THEME[theme]);
+              periploTheme.apply(NEXT_THEME[theme]);
               setTheme(NEXT_THEME[theme]);
             }}
             onSearch={() => palette.current?.open()}

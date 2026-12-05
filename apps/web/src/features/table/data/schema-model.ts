@@ -1,4 +1,4 @@
-import { TYPE_FAMILIES, typeFamily, type TypeFamily } from "@periplo/core/ui";
+import { ColumnType, TYPE_FAMILIES, type TypeFamily } from "@massivedatascope/loom-front/ui";
 import type { components } from "../../../api/schema";
 
 type Field = components["schemas"]["TableDetail"]["fields"][number];
@@ -24,7 +24,7 @@ export function describeColumns(fields: readonly Field[], stats: TableStats | nu
       index,
       name: field.name,
       type: field.type,
-      family: typeFamily(field.type),
+      family: ColumnType.parse(field.type).family,
       nullable: field.nullable,
       partition: stats?.partition_columns.includes(field.name) ?? false,
       ...(stats && stats.rows > 0 && count !== undefined ? { nullShare: count / stats.rows } : {}),

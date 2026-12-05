@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Dependencies } from "../../../../src/app/dependencies";
@@ -6,7 +6,7 @@ import { POLL_MS } from "../../../../src/features/etl/useEtl";
 import { useRunTasks, type RunTasks } from "../../../../src/features/etl/useRunTasks";
 
 function fakeDependencies(GET: ReturnType<typeof vi.fn>): Dependencies {
-  return { client: { GET } } as unknown as Dependencies;
+  return { client: { api: { GET } } } as unknown as Dependencies;
 }
 
 const tasks: RunTasks = {

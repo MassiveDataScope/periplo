@@ -1,4 +1,7 @@
 /*
+ * Periplo's brand over @massivedatascope/loom-front's neutral tokens: imported after them, it overrides every
+ * name with Periplo's values.
+ *
  * Periplo design tokens — "Chart room, softened": ink on white over cool green-grey chrome, one orange accent,
  * names and figures in mono, with thin borders and 6 px corners. Neutrals match massivedatascope.info.
  * The orange is the action and the signature: buttons, links and focus in --nt-color-accent (a darker orange that

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TitleMark } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
+import { TitleMark } from "../../brand/TitleMark";
 import { href } from "../../app/routes";
 import { tableKey, type Catalog } from "../catalog-tree/catalog-model";
 import { matchTokens } from "../catalog-tree/names";

@@ -1,5 +1,5 @@
 import type * as PlotModule from "@observablehq/plot";
-import type { TypeFamily } from "@periplo/core/ui";
+import type { TypeFamily } from "@massivedatascope/loom-front/ui";
 
 export type Plot = typeof PlotModule;
 

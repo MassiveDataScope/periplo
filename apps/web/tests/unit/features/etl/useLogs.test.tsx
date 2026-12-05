@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Dependencies } from "../../../../src/app/dependencies";
@@ -8,7 +8,7 @@ import { useLogs, type LogEntry, type LogsScope } from "../../../../src/features
 type Get = ReturnType<typeof vi.fn>;
 
 function fakeDependencies(GET: Get): Dependencies {
-  return { client: { GET } } as unknown as Dependencies;
+  return { client: { api: { GET } } } as unknown as Dependencies;
 }
 
 const line = (n: number): LogEntry => ({

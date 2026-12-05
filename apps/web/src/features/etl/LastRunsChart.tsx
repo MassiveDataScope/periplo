@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { StatusSwatch } from "@periplo/core/ui";
+import { StatusSwatch } from "@massivedatascope/loom-front/ui";
 import { href } from "../../app/routes";
 import { formatMoment } from "../../i18n/format";
 import { lastRunsLayout, type LastRunBar } from "./last-runs";

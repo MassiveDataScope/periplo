@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Dialog } from "@periplo/core/ui";
+import { Dialog } from "@massivedatascope/loom-front/ui";
 import { tableKey, type Catalog } from "../catalog-tree/catalog-model";
 import { matchTokens } from "../catalog-tree/names";
 import styles from "./CommandPalette.module.css";

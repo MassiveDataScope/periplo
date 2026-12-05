@@ -1,4 +1,4 @@
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import { useCallback, useMemo, useState } from "react";
 import type { Dependencies } from "../../app/dependencies";
 import { changeOutcome, etlChange } from "./useEtl";

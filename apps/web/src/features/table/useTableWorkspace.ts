@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
-import { useQuerySession, type QuerySessionView } from "@periplo/core/api/react";
-import type { ResultBuffer } from "@periplo/core/arrow";
+import { useQuerySession, type QuerySessionView } from "@massivedatascope/loom-front/react";
+import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
 import type { Dependencies } from "../../app/dependencies";
 import type { PreferencesStore } from "../../app/preferences";
 import { previewSql } from "../../api/sql";

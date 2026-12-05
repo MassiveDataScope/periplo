@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Progress } from "@periplo/core/ui";
+import { ErrorNotice, Progress } from "@massivedatascope/loom-front/ui";
 import type { Loadable } from "../../api/loadable";
 import type { Dependencies } from "../../app/dependencies";
 import { sameJson } from "../../app/json-object";
@@ -26,6 +26,7 @@ import { MINUTE_MS, useNow } from "./useNow";
 import { useReloadOn } from "./useReloadOn";
 import { usualDuration } from "./usual-duration";
 import styles from "./EtlPage.module.css";
+import { ApiError } from "@massivedatascope/loom-front/core";
 
 export interface EtlPageProps {
   readonly dependencies: Dependencies;
@@ -57,7 +58,7 @@ export function EtlPage({ dependencies, name, status, list, runsNow, onListChang
     <div className={styles.view}>
       {list.kind === "loading" ? <Progress label={t("etl.loading")} /> : null}
       {list.kind === "failed" ? <ErrorNotice title={t("etl.loadFailed")} error={list.error} onRetry={onListChanged} /> : null}
-      {list.kind === "ready" && etl === null ? <ErrorNotice error={{ code: "not_found", message: t("etl.unknown", { name }) }} /> : null}
+      {list.kind === "ready" && etl === null ? <ErrorNotice error={new ApiError({ status: 404, code: "not_found", message: t("etl.unknown", { name }) })} /> : null}
       {etl !== null ? (
         <Loaded
           dependencies={dependencies}

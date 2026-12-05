@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@periplo/core/ui";
+import { Button } from "@massivedatascope/loom-front/ui";
 import type { TranslationKey } from "../../i18n";
 import { formatCount } from "../../i18n/format";
 import type { CheckJoinResult, JoinRelation } from "./join-model";

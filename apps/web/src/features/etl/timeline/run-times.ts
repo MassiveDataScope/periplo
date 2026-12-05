@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
 import type { components } from "../../../api/schema";
 import { isTerminal, statusOf, type StepState } from "../run-state";
 import { keyedProcesses, keyedSteps } from "../task-keys";

@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
-import "@periplo/core/ui/fonts.css";
-import "@periplo/core/ui/tokens.css";
+import "@massivedatascope/loom-front/tokens.css";
+import "@massivedatascope/loom-front/styles.css";
+import "./brand/fonts.css";
+import "./brand/tokens.css";
 import { App } from "./app/App";
 import { createDependencies } from "./app/dependencies";
 import { appHistory } from "./app/history";

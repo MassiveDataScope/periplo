@@ -1,9 +1,9 @@
 import { useRef, useSyncExternalStore, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import type { QueryExecution } from "@periplo/core/api";
-import type { ResultBuffer } from "@periplo/core/arrow";
-import { ResultsGrid, type ResultsGridHandle } from "@periplo/core/grid";
-import { ErrorNotice, Icon, StatusBar, type StatusItem } from "@periplo/core/ui";
+import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
+import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { ResultsGrid, type ResultsGridHandle } from "@massivedatascope/loom-front/grid";
+import { ErrorNotice, Icon, StatusBar, type StatusItem } from "@massivedatascope/loom-front/ui";
 import { usePreferences, type PreferencesStore } from "../../../app/preferences";
 import { PREVIEW_ROWS, quoteIdentifier } from "../../../api/sql";
 import { STATE_LABELS, toGridStatus, toneOf } from "../../../api/status-mapping";
@@ -70,7 +70,7 @@ export function ResultPane({ state, buffer, fields, stats, shown, preferences, e
               status={toGridStatus(state)}
               renderHeaderMenu={
                 onJoinColumn
-                  ? (column) => (
+                  ? ({ column }) => (
                       <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => onJoinColumn(column.name)}>
                         <Icon name="table" /> {t("data.joinOnColumn", { column: column.name })}
                       </button>

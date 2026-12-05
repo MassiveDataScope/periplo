@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { Icon } from "@massivedatascope/loom-front/ui";
 import { useMeasure } from "../../app/useMeasure";
 import { facetValueCounts, stateFacetCount, STATUS_ORDER, type EtlFiltersState } from "./etl-filters";
 import type { RunsNowByEtl } from "./etl-groups";
