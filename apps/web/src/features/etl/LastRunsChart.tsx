@@ -103,7 +103,7 @@ function RunBar({ bar, selected }: { readonly bar: LastRunBar; readonly selected
             <StatusSwatch
               key={piece.index}
               status={piece.status}
-              superseded={piece.superseded}
+              isSuperseded={piece.superseded}
               shape="bar"
               className={styles.attempt}
               style={{ flexGrow: piece.share }}

@@ -2,11 +2,11 @@ import { useRef, useSyncExternalStore, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
 import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
-import { ResultsGrid, type ResultsGridHandle } from "@massivedatascope/loom-front/grid";
+import { ResultsGrid, ShownStatus, type ResultsGridHandle } from "@massivedatascope/loom-front/grid";
 import { ErrorNotice, Icon, StatusBar, type StatusItem } from "@massivedatascope/loom-front/ui";
 import { usePreferences, type PreferencesStore } from "../../../app/preferences";
 import { PREVIEW_ROWS, quoteIdentifier } from "../../../api/sql";
-import { STATE_LABELS, toGridStatus, toneOf } from "../../../api/status-mapping";
+import { STATE_LABELS, toneOf } from "../../../api/status-mapping";
 import type { TranslationKey } from "../../../i18n";
 import { formatCount } from "../../../i18n/format";
 import type { QueryEditorHandle } from "../../query/QueryEditor";
@@ -56,7 +56,7 @@ export function ResultPane({ state, buffer, fields, stats, shown, preferences, e
       value: formatCount(state.kind === "completed" ? state.rows : rowsOnScreen, i18n.language),
     },
   ];
-  if (state.kind === "completed" && state.truncated) items.push({ label: t("data.rows"), value: t("data.truncated") });
+  if (state.kind === "completed" && state.isTruncated) items.push({ label: t("data.rows"), value: t("data.truncated") });
 
   return (
     <div className={styles.tab} data-schema={showSchema ? "open" : "closed"}>
@@ -67,7 +67,7 @@ export function ResultPane({ state, buffer, fields, stats, shown, preferences, e
             <ResultsGrid
               ref={grid}
               buffer={buffer}
-              status={toGridStatus(state)}
+              status={ShownStatus.fromExecution(state)}
               renderHeaderMenu={
                 onJoinColumn
                   ? ({ column }) => (

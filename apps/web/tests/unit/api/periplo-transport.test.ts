@@ -129,7 +129,7 @@ describe("PeriploQueryTransport", () => {
       state: "completed",
       rows: 2,
       bytes: 512,
-      truncated: true,
+      isTruncated: true,
       snapshots: { orders: 4 },
       error: null,
     });

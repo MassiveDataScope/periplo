@@ -36,7 +36,7 @@ export class PeriploQueryTransport implements ArrowQueryTransport {
     const { data } = await this.client.api.GET("/queries/{id}", { params: { path: { id: queryId } }, signal });
     if (!data) throw new Error("The status response had no body");
     const { state, rows, bytes, truncated, snapshots, error } = data;
-    return { state, rows, bytes, truncated, snapshots, error: error ?? null };
+    return { state, rows, bytes, isTruncated: truncated, snapshots, error: error ?? null };
   }
 
   async cancel(queryId: string): Promise<void> {

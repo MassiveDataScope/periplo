@@ -3,11 +3,11 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useQuerySession } from "@massivedatascope/loom-front/react";
 import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
-import { ResultsGrid } from "@massivedatascope/loom-front/grid";
+import { ResultsGrid, ShownStatus } from "@massivedatascope/loom-front/grid";
 import { Button, ButtonLink, ErrorNotice, Panel, StatusBar, type StatusItem } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { href } from "../../app/routes";
-import { isBusy, STATE_LABELS, toGridStatus, toneOf } from "../../api/status-mapping";
+import { isBusy, STATE_LABELS, toneOf } from "../../api/status-mapping";
 import { formatCount } from "../../i18n/format";
 import type { Catalog } from "../catalog-tree/catalog-model";
 import { QueryEditor, type QueryEditorHandle } from "./QueryEditor";
@@ -18,7 +18,7 @@ function statusItems(state: QueryExecution, rowsOnScreen: number, t: TFunction, 
   const items: StatusItem[] = [{ label: t("data.state"), value: t(STATE_LABELS[state.kind]) }];
   if (state.kind === "completed") {
     items.push({ label: t("data.rows"), value: formatCount(state.rows, language) }, { label: t("query.bytes"), value: formatCount(state.bytes, language) });
-    if (state.truncated) items.push({ label: t("query.result"), value: t("data.truncated") });
+    if (state.isTruncated) items.push({ label: t("query.result"), value: t("data.truncated") });
     for (const [table, version] of Object.entries(state.snapshots)) items.push({ label: table, value: t("query.snapshot", { version }) });
   } else if (rowsOnScreen > 0) {
     items.push({
@@ -75,8 +75,8 @@ export function QueryWorkspace({ dependencies, editorRef, catalog, sql, onSqlCha
       <StatusBar label={t("data.queryStatus")} tone={toneOf(state)} items={statusItems(state, rowsOnScreen, t, i18n.language)} />
       {state.kind === "failed" ? <ErrorNotice title={t("data.queryFailed")} error={state.error} onRetry={state.error.isRetryable ? runQuery : undefined} /> : null}
 
-      <Panel title={t("query.results")} className={styles.results} flush>
-        {buffer ? <ResultsGrid buffer={buffer} status={toGridStatus(state)} framed={false} /> : null}
+      <Panel title={t("query.results")} className={styles.results} isFlush>
+        {buffer ? <ResultsGrid buffer={buffer} status={ShownStatus.fromExecution(state)} isFramed={false} /> : null}
       </Panel>
     </div>
   );

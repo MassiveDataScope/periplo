@@ -30,7 +30,7 @@ function Bar({ bar, status, superseded }: { readonly bar: RowBar; readonly statu
       data-emphasised={bar.emphasised}
       style={{ insetInlineStart: bar.x, inlineSize: bar.width }}
     >
-      <StatusSwatch status={status} shape="bar" superseded={superseded} className={styles.fill} />
+      <StatusSwatch status={status} shape="bar" isSuperseded={superseded} className={styles.fill} />
     </span>
   );
 }
