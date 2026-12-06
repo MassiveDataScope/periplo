@@ -155,7 +155,7 @@ describe("PeriploQueryTransport", () => {
     controller.run("select id from orders");
     await finished;
 
-    expect(controller.getState()).toMatchObject({ kind: "completed", queryId: QUERY_ID, rows: 2, snapshots: { orders: 4 } });
+    expect(controller.getState()).toMatchObject({ kind: "completed", queryId: QUERY_ID, status: { rows: 2, snapshots: { orders: 4 } } });
     expect(buffer.getSnapshot()).toMatchObject({ rowCount: 2, completeness: "complete" });
     expect(buffer.cell(0, 0).text).toBe("9007199254740993");
   });

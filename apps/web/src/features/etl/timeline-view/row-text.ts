@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import type { ExecutionStatus } from "../status-swatch";
 import type { TFunction } from "i18next";
 import type { TranslationKey } from "../../../i18n";
 import { formatDuration } from "../run-state";

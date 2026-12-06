@@ -1,5 +1,5 @@
 import type { ComponentProps, CSSProperties } from "react";
-import { StatusSwatch } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch } from "./status-swatch";
 import { busiestColumn, columnShares, NOW_PERCENT, type AxisSpan, type ColumnCounts, type HourColumn } from "./day-axis";
 import styles from "./DayPanel.module.css";
 

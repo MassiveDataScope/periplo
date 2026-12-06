@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useQuerySession } from "@massivedatascope/loom-front/react";
 import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
+import type { PeriploQueryStatus } from "../../api/periplo-transport";
 import { ResultsGrid, ShownStatus } from "@massivedatascope/loom-front/grid";
 import { Button, ButtonLink, ErrorNotice, Panel, StatusBar, type StatusItem } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
@@ -14,12 +15,12 @@ import { QueryEditor, type QueryEditorHandle } from "./QueryEditor";
 import { useSqlCompletion } from "./sql-completion";
 import styles from "./QueryWorkspace.module.css";
 
-function statusItems(state: QueryExecution, rowsOnScreen: number, t: TFunction, language: string): StatusItem[] {
+function statusItems(state: QueryExecution<PeriploQueryStatus>, rowsOnScreen: number, t: TFunction, language: string): StatusItem[] {
   const items: StatusItem[] = [{ label: t("data.state"), value: t(STATE_LABELS[state.kind]) }];
   if (state.kind === "completed") {
-    items.push({ label: t("data.rows"), value: formatCount(state.rows, language) }, { label: t("query.bytes"), value: formatCount(state.bytes, language) });
-    if (state.isTruncated) items.push({ label: t("query.result"), value: t("data.truncated") });
-    for (const [table, version] of Object.entries(state.snapshots)) items.push({ label: table, value: t("query.snapshot", { version }) });
+    items.push({ label: t("data.rows"), value: formatCount(state.status.rows, language) }, { label: t("query.bytes"), value: formatCount(state.status.bytes, language) });
+    if (state.status.isTruncated) items.push({ label: t("query.result"), value: t("data.truncated") });
+    for (const [table, version] of Object.entries(state.status.snapshots)) items.push({ label: table, value: t("query.snapshot", { version }) });
   } else if (rowsOnScreen > 0) {
     items.push({
       label: t("data.rowsReceived"),

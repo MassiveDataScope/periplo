@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ColumnType, Icon, type IconName, TypeBadge } from "@massivedatascope/loom-front/ui";
+import { ColumnType, TypeBadge } from "@massivedatascope/loom-front/ui";
+import { BrandIcon, type BrandIconName } from "../../../brand/icons";
 import { qualifiedName } from "../../../api/sql";
 import { formatAge, formatCount } from "../../../i18n/format";
 import type { TableStats } from "../data/schema-model";
@@ -146,7 +147,7 @@ export function DetailsTab({ detail, stats, history, links }: DetailsTabProps) {
                           {resolveLinks(links, entry.extra).map((link) => (
                             <a key={link.label} className={styles.link} href={link.url} target="_blank" rel="noreferrer noopener">
                               {link.label}
-                              <Icon name="external" />
+                              <BrandIcon name="external" />
                             </a>
                           ))}
                         </td>
@@ -158,7 +159,7 @@ export function DetailsTab({ detail, stats, history, links }: DetailsTabProps) {
                             aria-label={t("details.showMetadata", { version: entry.version })}
                             onClick={() => setOpened(open ? null : entry.version)}
                           >
-                            <Icon name="chevron-right" />
+                            <BrandIcon name="chevron-right" />
                           </button>
                         </td>
                       </tr>
@@ -190,11 +191,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Fact({ icon, label, value, copyLabel }: { icon: IconName; label: string; value: string; copyLabel?: string }) {
+function Fact({ icon, label, value, copyLabel }: { icon: BrandIconName; label: string; value: string; copyLabel?: string }) {
   return (
     <div className={styles.fact}>
       <span className={styles.factLabel}>
-        <Icon name={icon} />
+        <BrandIcon name={icon} />
         {label}
       </span>
       <code className={styles.factValue}>{value}</code>
@@ -206,7 +207,7 @@ function Fact({ icon, label, value, copyLabel }: { icon: IconName; label: string
           title={copyLabel}
           onClick={() => void navigator.clipboard?.writeText(value).catch(() => undefined)}
         >
-          <Icon name="copy" />
+          <BrandIcon name="copy" />
         </button>
       ) : null}
     </div>

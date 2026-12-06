@@ -15,8 +15,14 @@ export type PeriploClient = LoomClient<paths>;
 /** The server's queue is `max_concurrent` wide; beyond it a start answers 429 rather than waiting unbounded. */
 const MAX_START_RETRIES = 3;
 
+/** loom-front's status plus what periplo's server also reports: the result's size and the table versions it read. */
+export interface PeriploQueryStatus extends QueryStatus {
+  readonly bytes: number;
+  readonly snapshots: Readonly<Record<string, number>>;
+}
+
 /** Periplo routes and Arrow decoding behind loom-front's `ArrowQueryTransport` port. */
-export class PeriploQueryTransport implements ArrowQueryTransport {
+export class PeriploQueryTransport implements ArrowQueryTransport<PeriploQueryStatus> {
   constructor(private readonly client: PeriploClient) {}
 
   async start(sql: string, { maxRows, signal }: QueryStartOptions): Promise<StartedQuery> {
@@ -32,7 +38,7 @@ export class PeriploQueryTransport implements ArrowQueryTransport {
     }
   }
 
-  async status(queryId: string, { signal }: TransportCallOptions): Promise<QueryStatus> {
+  async status(queryId: string, { signal }: TransportCallOptions): Promise<PeriploQueryStatus> {
     const { data } = await this.client.api.GET("/queries/{id}", { params: { path: { id: queryId } }, signal });
     if (!data) throw new Error("The status response had no body");
     const { state, rows, bytes, truncated, snapshots, error } = data;

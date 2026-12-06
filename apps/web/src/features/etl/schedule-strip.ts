@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import type { ExecutionStatus } from "./status-swatch";
 import { cronRunsOn } from "./cron-days";
 import { dailyFireAt, scheduleTimeZone } from "./schedule-clock";
 import { statusOf, type Schedule } from "./run-state";

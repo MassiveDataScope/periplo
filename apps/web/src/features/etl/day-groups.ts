@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import type { ExecutionStatus } from "./status-swatch";
 import { GROUP_BY_NEEDS, type EtlGroupBy } from "../../app/etl-routes";
 import type { DayWindow, TimedStatus } from "./day-axis";
 import { etlLine, groupOf, runsNowOf, type EtlGroupKind, type RunsNowByEtl } from "./etl-groups";

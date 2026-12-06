@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import type { ExecutionStatus } from "../../../../src/features/etl/status-swatch";
 import { describeSchedule, formatDuration, isScheduleOff, isTerminal, statusOf, type Schedule, type StepState } from "../../../../src/features/etl/run-state";
 
 const schedule = (overrides: Partial<Schedule>): Schedule => ({ kind: "cron", cron: null, interval_seconds: null, timezone: null, active: true, ...overrides });

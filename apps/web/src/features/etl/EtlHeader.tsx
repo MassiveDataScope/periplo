@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button, ErrorNotice, Icon } from "@massivedatascope/loom-front/ui";
+import { Button, ErrorNotice } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import { TitleMark } from "../../brand/TitleMark";
 import type { Dependencies } from "../../app/dependencies";
 import { isScheduleOff } from "./run-state";
@@ -46,7 +47,7 @@ export function EtlHeader({ dependencies, etl, canOperate, onChanged, onRunOnce,
         {etl.external_url !== null ? (
           <a className={styles.external} href={etl.external_url} target="_blank" rel="noreferrer">
             {t("etl.openInOrchestrator")}
-            <Icon name="external" />
+            <BrandIcon name="external" />
           </a>
         ) : null}
       </div>

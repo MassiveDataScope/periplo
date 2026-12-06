@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import type { ExecutionStatus } from "./status-swatch";
 import type { components } from "../../api/schema";
 import { pad } from "./two-digits";
 

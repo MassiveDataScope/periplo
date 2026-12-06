@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import { TitleMark } from "../../brand/TitleMark";
 import { leaveOnClick } from "../../app/leave";
 import { href, type Route } from "../../app/routes";
@@ -35,7 +35,7 @@ export function TableHeader({ crumbs, back, titleId, title, freshness, stats, co
     <header className={className ? `${styles.header} ${className}` : styles.header}>
       {back ? (
         <a className={styles.back} href={href(back.route)} onClick={leaveOnClick(back.route)}>
-          <Icon name="chevron-right" className={styles.backIcon} />
+          <BrandIcon name="chevron-right" className={styles.backIcon} />
           {t("table.back", { place: back.label })}
         </a>
       ) : null}

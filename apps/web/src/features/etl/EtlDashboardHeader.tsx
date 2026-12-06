@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Icon } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import { TitleMark } from "../../brand/TitleMark";
 import { formatAge } from "../../i18n/format";
 import type { Etl } from "./useEtl";
@@ -36,7 +36,7 @@ export function EtlDashboardHeader({ etls, attention, running, onAttentionClick 
   return (
     <header className={homeStyles.header}>
       <span className={homeStyles.mark} aria-hidden="true">
-        <Icon name="pipeline" className={homeStyles.markIcon} />
+        <BrandIcon name="pipeline" className={homeStyles.markIcon} />
       </span>
       <div>
         <h2 className={homeStyles.title}>

@@ -1,4 +1,4 @@
-import { StatusSwatch } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch } from "./status-swatch";
 import { useTranslation } from "react-i18next";
 import { href } from "../../app/routes";
 import { formatMoment } from "../../i18n/format";

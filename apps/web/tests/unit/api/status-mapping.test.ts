@@ -5,7 +5,7 @@ import type { ErrorNoticeProps } from "@massivedatascope/loom-front/ui";
 import { ShownStatus, type GridStatusInput } from "@massivedatascope/loom-front/grid";
 
 const error = (code: string) => new ApiError({ status: 0, code, message: `because ${code}` });
-const completed = { kind: "completed", generation: 1, queryId: "q", rows: 1, bytes: 1, snapshots: {} } as const;
+const completed = { kind: "completed", generation: 1, queryId: "q" } as const;
 
 describe("ShownStatus.fromExecution", () => {
   it.each<[QueryExecution, GridStatusInput]>([
@@ -13,8 +13,8 @@ describe("ShownStatus.fromExecution", () => {
     [{ kind: "starting", generation: 1 }, { kind: "running" }],
     [{ kind: "streaming", generation: 1, queryId: "q" }, { kind: "running" }],
     [{ kind: "cancelling", generation: 1 }, { kind: "running" }],
-    [{ ...completed, isTruncated: false }, { kind: "complete" }],
-    [{ ...completed, isTruncated: true }, { kind: "truncated" }],
+    [{ ...completed, status: { state: "completed", rows: 1, isTruncated: false } }, { kind: "complete" }],
+    [{ ...completed, status: { state: "completed", rows: 1, isTruncated: true } }, { kind: "truncated" }],
     [{ kind: "failed", generation: 1, error: error("stream_incomplete") }, { kind: "incomplete", message: "because stream_incomplete" }],
     [{ kind: "failed", generation: 1, error: error("storage") }, { kind: "failed", message: "because storage" }],
     [{ kind: "cancelled", generation: 1 }, { kind: "cancelled" }],

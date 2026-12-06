@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Column, ColumnType, Icon, TypeBadge } from "@massivedatascope/loom-front/ui";
+import { Column, ColumnType, TypeBadge } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import type { TranslationKey } from "../../i18n";
 import { matchTokens } from "../catalog-tree/names";
 import { canPair, type JoinKind, type JoinPairSide, type JoinTable } from "./join-model";
@@ -201,7 +202,7 @@ export function TableCard({
         </span>
         {onRemoveTable ? (
           <button type="button" className={styles.iconButton} aria-label={t("join.removeTable", { table: table.table })} onClick={onRemoveTable}>
-            <Icon name="close" />
+            <BrandIcon name="close" />
           </button>
         ) : null}
       </header>
@@ -249,7 +250,7 @@ export function TableCard({
                 }}
                 onClick={bandRow.remove}
               >
-                <Icon name="close" />
+                <BrandIcon name="close" />
               </button>
             </li>
           ))}
@@ -278,7 +279,7 @@ export function TableCard({
       </div>
 
       <label className={styles.finder}>
-        <Icon name="search" />
+        <BrandIcon name="search" />
         <input
           ref={finder}
           type="search"

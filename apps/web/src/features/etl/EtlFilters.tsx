@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import { useMeasure } from "../../app/useMeasure";
 import { facetValueCounts, stateFacetCount, STATUS_ORDER, type EtlFiltersState } from "./etl-filters";
 import type { RunsNowByEtl } from "./etl-groups";
@@ -122,7 +122,7 @@ export function EtlFilters({ etls, facets, runsNow, value, matching, onSearchCha
     <div className={styles.filters}>
       <div className={styles.row} data-testid="facet-bar">
         <label className={styles.search}>
-          <Icon name="search" />
+          <BrandIcon name="search" />
           <input
             ref={searchRef}
             type="search"

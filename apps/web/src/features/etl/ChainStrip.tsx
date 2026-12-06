@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { StatusSwatch, type ExecutionStatus } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch, type ExecutionStatus } from "./status-swatch";
 import { href } from "../../app/routes";
 import type { TranslationKey } from "../../i18n";
 import type { EtlChain } from "./chain";

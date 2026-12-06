@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { StatusSwatch } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch } from "./status-swatch";
 import { href } from "../../app/routes";
 import { formatAge, formatMoment } from "../../i18n/format";
 import type { RunsNow } from "./etl-groups";

@@ -168,7 +168,7 @@ export function JoinWorkspace({ dependencies, preferences, catalog, database, ta
   const checkSettled = checkSession.isCompletedFor(checkGeneration);
   const checkResults: readonly CheckJoinResult[] | null = useMemo(() => {
     if (!checkSettled || checkSession.state.kind !== "completed" || !checkSession.resource) return null;
-    return readCheckJoin(rowsOf(checkSession.resource, checkSession.state.rows), def?.joins.map((step) => step.alias) ?? []);
+    return readCheckJoin(rowsOf(checkSession.resource, checkSession.state.status.rows), def?.joins.map((step) => step.alias) ?? []);
   }, [checkSettled, checkSession.state, checkSession.resource, def]);
 
   const checkState: CheckJoinState = checkPhase === "running" && checkSettled && checkSession.state.kind === "completed" ? "done" : checkPhase;

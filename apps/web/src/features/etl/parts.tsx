@@ -1,4 +1,4 @@
-import { StatusSwatch } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch } from "./status-swatch";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { TranslationKey } from "../../i18n";

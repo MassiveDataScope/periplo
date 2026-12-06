@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import { tableKey, type Catalog } from "../catalog-tree/catalog-model";
 import { matchTokens } from "../catalog-tree/names";
 import type { JoinTable } from "./join-model";
@@ -61,14 +61,14 @@ export function TablePicker({ catalog, joined, open, onOpenChange, onPick }: Tab
           title={atLimit ? t("join.addTableLimit", { count: MAX_STEPS }) : undefined}
           onClick={() => onOpenChange(!shown)}
         >
-          <Icon name="insert" /> {t("join.addTable")}
+          <BrandIcon name="insert" /> {t("join.addTable")}
         </button>
       </div>
 
       {shown ? (
         <div id={pickerId} className={styles.pickerRow}>
           <label className={styles.finder}>
-            <Icon name="search" />
+            <BrandIcon name="search" />
             <input
               type="search"
               autoFocus
