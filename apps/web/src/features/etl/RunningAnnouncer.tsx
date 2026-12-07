@@ -5,6 +5,7 @@ import type { NoticeInit, NoticeTone } from "@massivedatascope/loom-front/core";
 import { useNotices } from "../../app/notices";
 import type { TranslationKey } from "../../i18n";
 import { formatDuration, statusOf, type RunState } from "./run-state";
+import type { ExecutionStatus } from "./status-swatch";
 import type { Etl, RunningRun } from "./useEtl";
 
 interface RunningAnnouncerProps {
@@ -29,12 +30,15 @@ interface RunEnd {
   readonly tone: NoticeTone;
 }
 
+/** The ways a run is known to have ended. */
+type TerminalStatus = Extract<ExecutionStatus, "completed" | "failed" | "stopped">;
+
 /** How the end of a run reads and how much it asks of the person, by its outcome. */
 const RUN_ENDS = {
   completed: { sentence: "etl.dashboard.running.finished", tone: "success" },
   failed: { sentence: "etl.dashboard.running.failed", tone: "error" },
   stopped: { sentence: "etl.dashboard.running.stopped", tone: "warning" },
-} as const satisfies Record<string, RunEnd>;
+} as const satisfies Record<TerminalStatus, RunEnd>;
 /** A run that left `running` before the dashboard's own list caught up with it: it ended, nobody knows how yet. */
 const UNKNOWN_RUN_END: RunEnd = { sentence: "etl.dashboard.running.ended", tone: "info" };
 
