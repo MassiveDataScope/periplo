@@ -12,7 +12,7 @@ import { AppNotices } from "./app/notices";
 import { appHistory } from "./app/history";
 import { createPreferences } from "./app/preferences";
 import { reloadOnStaleChunk } from "./app/stale-chunks";
-import { createI18n } from "./i18n";
+import { catalogLanguage, createI18n } from "./i18n";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
@@ -32,10 +32,10 @@ reloadOnStaleChunk({ target: window, storage: browserStorage("sessionStorage"), 
 // The trail follows the browser from the first entry, before any view reads it or listens to a hashchange.
 appHistory.install();
 
-const dependencies = createDependencies({ baseUrl: import.meta.env.VITE_API_BASE_URL ?? "/api/v1" });
+const i18n = await createI18n({ language: import.meta.env.VITE_LANGUAGE });
+const dependencies = createDependencies({ baseUrl: import.meta.env.VITE_API_BASE_URL ?? "/api/v1", locale: catalogLanguage(i18n) });
 const preferences = createPreferences(browserStorage("localStorage"));
 const notices = new NoticeCenter();
-const i18n = await createI18n({ language: import.meta.env.VITE_LANGUAGE });
 
 createRoot(root).render(
   <StrictMode>

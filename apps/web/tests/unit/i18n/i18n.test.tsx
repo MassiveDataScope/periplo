@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import en from "../../../src/i18n/en.json";
-import { createI18n, missingKeys } from "../../../src/i18n";
+import { catalogLanguage, createI18n, missingKeys } from "../../../src/i18n";
 
 afterEach(cleanup);
 
@@ -53,5 +53,15 @@ describe("i18n", () => {
 
     const unknown = await createI18n({ language: "zz" });
     expect(unknown.t("catalog.tableCount", { count: 2 })).toBe("2 tables");
+  });
+});
+
+describe("catalogLanguage", () => {
+  it("names the catalog that is shown, not the language that was asked for", async () => {
+    expect(catalogLanguage(await createI18n({ language: "es-ES" }))).toBe("en");
+  });
+
+  it.each([undefined, ""])("falls back to the fallback language when i18next resolves %j", (resolvedLanguage) => {
+    expect(catalogLanguage({ resolvedLanguage })).toBe("en");
   });
 });

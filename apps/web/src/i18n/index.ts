@@ -33,6 +33,15 @@ export async function createI18n(options: I18nOptions = {}): Promise<i18n> {
   return instance;
 }
 
+/**
+ * The language of the catalog that is actually shown. With only the English catalog, i18next reports `language`
+ * as the one asked for (`es-ES`) but `resolvedLanguage` as `en`; formatting must follow the second.
+ * A pure function over a foreign object (the i18next instance): it has no state of its own to own it.
+ */
+export function catalogLanguage(instance: Pick<i18n, "resolvedLanguage">): string {
+  return instance.resolvedLanguage || FALLBACK_LANGUAGE;
+}
+
 function leafKeys(catalog: Catalog, prefix = ""): string[] {
   return Object.entries(catalog).flatMap(([key, value]) =>
     typeof value === "object" && value !== null ? leafKeys(value as Catalog, `${prefix}${key}.`) : [`${prefix}${key}`],

@@ -1,4 +1,4 @@
-import { ArrowQueryController, ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { ArrowQueryController, CellFormatter, ResultBuffer } from "@massivedatascope/loom-front/arrow";
 import { LoomClient } from "@massivedatascope/loom-front/http";
 import type { QuerySession } from "@massivedatascope/loom-front/react";
 import { PeriploQueryTransport, type PeriploClient, type PeriploQueryStatus } from "../api/periplo-transport";
@@ -13,15 +13,25 @@ export interface Dependencies {
   createQuerySession(): QuerySession<ResultBuffer, PeriploQueryStatus>;
 }
 
-export function createDependencies(options: { baseUrl: string; fetch?: typeof globalThis.fetch }): Dependencies {
-  const client = new LoomClient<paths>(options);
+export interface DependenciesOptions {
+  readonly baseUrl: string;
+  readonly fetch?: typeof globalThis.fetch;
+  /**
+   * Language the result cells follow (BCP 47). Read once at startup: periplo has a single catalog and no way to
+   * change language while running, so changing it needs a reload. Without it, cells show their exact text.
+   */
+  readonly locale?: string;
+}
+
+export function createDependencies({ locale, ...clientOptions }: DependenciesOptions): Dependencies {
+  const client = new LoomClient<paths>(clientOptions);
   const transport = new PeriploQueryTransport(client);
   const tableFacts = createTableFactsStore(client, { concurrency: 3, retain: 300 });
   return {
     client,
     tableFacts,
     createQuerySession() {
-      const buffer = new ResultBuffer();
+      const buffer = new ResultBuffer({ formatter: new CellFormatter({ locale }) });
       const controller = new ArrowQueryController({ transport, sink: buffer });
       return {
         controller,
