@@ -1,12 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
+import { NoticeCenter } from "@massivedatascope/loom-front/core";
 import "@massivedatascope/loom-front/tokens.css";
 import "@massivedatascope/loom-front/styles.css";
 import "./brand/fonts.css";
 import "./brand/tokens.css";
 import { App } from "./app/App";
 import { createDependencies } from "./app/dependencies";
+import { AppNotices } from "./app/notices";
 import { appHistory } from "./app/history";
 import { createPreferences } from "./app/preferences";
 import { reloadOnStaleChunk } from "./app/stale-chunks";
@@ -32,12 +34,15 @@ appHistory.install();
 
 const dependencies = createDependencies({ baseUrl: import.meta.env.VITE_API_BASE_URL ?? "/api/v1" });
 const preferences = createPreferences(browserStorage("localStorage"));
+const notices = new NoticeCenter();
 const i18n = await createI18n({ language: import.meta.env.VITE_LANGUAGE });
 
 createRoot(root).render(
   <StrictMode>
     <I18nextProvider i18n={i18n}>
-      <App dependencies={dependencies} preferences={preferences} />
+      <AppNotices center={notices}>
+        <App dependencies={dependencies} preferences={preferences} />
+      </AppNotices>
     </I18nextProvider>
   </StrictMode>,
 );

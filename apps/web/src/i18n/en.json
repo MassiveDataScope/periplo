@@ -2,6 +2,18 @@
   "app": {
     "name": "Periplo"
   },
+  "notices": {
+    "region": "Notifications",
+    "close": "Close",
+    "tones": {
+      "info": "Info",
+      "success": "Success",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "announce": "{{tone}}: {{title}}",
+    "announceWithDetail": "{{tone}}: {{title}}. {{detail}}"
+  },
   "catalog": {
     "tableCount_one": "{{count}} table",
     "tableCount_other": "{{count}} tables",

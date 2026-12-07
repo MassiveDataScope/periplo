@@ -3,11 +3,13 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { tableFromArrays, tableToIPC } from "apache-arrow";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nextProvider } from "react-i18next";
+import { NoticeCenter } from "@massivedatascope/loom-front/core";
 import catalogBefore from "../../../dev/fixtures/catalog.before.json";
 import catalogAfter from "../../../dev/fixtures/catalog.after.json";
 import sourcesFixture from "../../../dev/fixtures/sources.json";
 import etlFixture from "../../../dev/fixtures/etl.json";
 import { App } from "../../../src/app/App";
+import { NoticesContext } from "../../../src/app/notices";
 import { periploTheme } from "../../../src/app/theme";
 import { createDependencies } from "../../../src/app/dependencies";
 import { appHistory } from "../../../src/app/history";
@@ -228,7 +230,9 @@ function renderApp(api = fakeApi(), preferences: PreferencesStore = createPrefer
   render(
     <StrictMode>
       <I18nextProvider i18n={i18n}>
-        <App dependencies={api.dependencies} preferences={preferences} />
+        <NoticesContext value={new NoticeCenter()}>
+          <App dependencies={api.dependencies} preferences={preferences} />
+        </NoticesContext>
       </I18nextProvider>
     </StrictMode>,
   );
