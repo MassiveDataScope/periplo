@@ -7,7 +7,7 @@
 name: periplo-dev
 
 x-node: &node
-  image: node:22-slim
+  image: node:24-slim
   working_dir: /workspace
   init: true
   volumes:

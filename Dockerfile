@@ -13,13 +13,13 @@
 # Base images are pinned by tag. For bit-for-bit reproducible builds pin them by digest
 # too, e.g. `--build-arg PYTHON_IMAGE=python:3.14.8-slim-bookworm@sha256:48b1…0f83`, and
 # let Dependabot or Renovate bump tag and digest together. Digests of the tags below, as
-# of 2026-10-13 for Python, 2026-09-25 for the rest (multi-arch index):
+# of 2026-10-13 for Python, 2026-09-25 for uv, 2026-12-08 for Node (multi-arch index):
 #   python:3.14.8-slim-bookworm   sha256:48b13b003dda20b16f9442b8475aa05fe21bf6579a8c881db92ffb4d8fd20f83
-#   node:22.23.3-bookworm-slim    sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c
+#   node:24.23.0-bookworm-slim    sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 #   ghcr.io/astral-sh/uv:0.9.30   sha256:538e0b39736e7feae937a65983e49d2ab75e1559d35041f9878b7b7e51de91e4
 
 ARG PYTHON_IMAGE=python:3.14.8-slim-bookworm
-ARG NODE_IMAGE=node:22.23.3-bookworm-slim
+ARG NODE_IMAGE=node:24.23.0-bookworm-slim
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.9.30
 
 FROM ${UV_IMAGE} AS uv

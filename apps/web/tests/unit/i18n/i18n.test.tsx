@@ -61,6 +61,10 @@ describe("catalogLanguage", () => {
     expect(catalogLanguage(await createI18n({ language: "es-ES" }))).toBe("en");
   });
 
+  it("names the requested language when a catalog for it is loaded", async () => {
+    expect(catalogLanguage(await createI18n({ language: "es", extraCatalogs: { es: { greeting: "hola" } } }))).toBe("es");
+  });
+
   it.each([undefined, ""])("falls back to the fallback language when i18next resolves %j", (resolvedLanguage) => {
     expect(catalogLanguage({ resolvedLanguage })).toBe("en");
   });
