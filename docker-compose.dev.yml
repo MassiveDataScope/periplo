@@ -2,7 +2,6 @@
 # until the real one exists. Independent of docker-compose.yml (the deployable
 # base keeps exactly two services). Usage: `make dev`, then
 #   app         http://localhost:5173
-#   playground  http://localhost:5174
 # Point the app at a real API with PERIPLO_API_URL=http://host.docker.internal:8000
 name: periplo-dev
 
@@ -15,7 +14,6 @@ x-node: &node
     # Linux dependencies live in volumes so they never mix with the host's macOS binaries.
     - root_modules:/workspace/node_modules
     - web_modules:/workspace/apps/web/node_modules
-    - core_modules:/workspace/packages/core/node_modules
 
 services:
   deps:
@@ -84,18 +82,8 @@ services:
       deps:
         condition: service_completed_successfully
 
-  playground:
-    <<: *node
-    command: npm run playground -w @periplo/core -- --host 0.0.0.0
-    ports:
-      - "127.0.0.1:${PLAYGROUND_PORT:-5174}:5174"
-    depends_on:
-      deps:
-        condition: service_completed_successfully
-
 volumes:
   api_venv:
   api_cache:
   root_modules:
   web_modules:
-  core_modules:

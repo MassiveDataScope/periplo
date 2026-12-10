@@ -10,7 +10,7 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
 
-  # One lock for the npm workspaces (apps/web, packages/core), at the root.
+  # One lock for the npm workspace (apps/web), at the root.
   - package-ecosystem: npm
     directory: /
     schedule:

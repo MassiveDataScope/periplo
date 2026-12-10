@@ -34,8 +34,9 @@ Read {doc}`getting-started/quickstart` to have it running in a few minutes.
 
 - **Web console** (`apps/web`): a React single-page application, built into static files
   that the API process serves.
-- **UI core** (`packages/core`): the typed client and building blocks the console is made
-  of.
+- **UI building blocks**: the HTTP client, Arrow streaming and accessible components come from
+  [loom-front](https://github.com/MassiveDataScope/loom-front) (`@massivedatascope/loom-front`), the
+  front-end counterpart of loom-kernel.
 - **API** (`apps/api`, the `periplo` Python package): a FastAPI application built on
   [loom-kernel](https://github.com/MassiveDataScope/loom-py). It discovers the catalog,
   reads Delta metadata with [delta-rs](https://delta-io.github.io/delta-rs/), runs queries

@@ -37,11 +37,9 @@ WORKDIR /build
 # Manifests first: the install layer is reused until a dependency changes.
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
-COPY packages/core/package.json packages/core/
 RUN --mount=type=cache,target=/root/.npm \
     npm ci
 
-COPY packages/core packages/core
 COPY apps/web apps/web
 
 # Optional branding of the installation, fixed at build time by Vite.
