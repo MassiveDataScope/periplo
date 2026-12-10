@@ -164,13 +164,7 @@ def test_no_workflow_inherits_secrets() -> None:
 
 
 def test_the_node_workspaces_exist() -> None:
-    names = {
-        json.loads(manifest.read_text(encoding="utf-8"))["name"]
-        for manifest in (
-            ROOT / "apps" / "web" / "package.json",
-            ROOT / "packages" / "core" / "package.json",
-        )
-    }
+    names = {json.loads((ROOT / "apps" / "web" / "package.json").read_text(encoding="utf-8"))["name"]}
 
     assert set(_jobs("ci.yml")["node"]["with"]["workspaces"].split()) == names
 
