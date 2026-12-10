@@ -11,14 +11,14 @@
 # those two results onto a slim Python. No node, npm, uv, lock files or compilers ship.
 #
 # Base images are pinned by tag. For bit-for-bit reproducible builds pin them by digest
-# too, e.g. `--build-arg PYTHON_IMAGE=python:3.14.10-slim-bookworm@sha256:e60a…8c3d`, and
+# too, e.g. `--build-arg PYTHON_IMAGE=python:3.14.11-slim-bookworm@sha256:b295…ffb7`, and
 # let Dependabot or Renovate bump tag and digest together. Digests of the tags below, as
 # of 2026-12-10 for Python, 2026-09-25 for the rest (multi-arch index):
-#   python:3.14.10-slim-bookworm  sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
+#   python:3.14.11-slim-bookworm  sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
 #   node:22.23.3-bookworm-slim    sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c
 #   ghcr.io/astral-sh/uv:0.9.30   sha256:538e0b39736e7feae937a65983e49d2ab75e1559d35041f9878b7b7e51de91e4
 
-ARG PYTHON_IMAGE=python:3.14.10-slim-bookworm
+ARG PYTHON_IMAGE=python:3.14.11-slim-bookworm
 ARG NODE_IMAGE=node:22.23.3-bookworm-slim
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.9.30
 
