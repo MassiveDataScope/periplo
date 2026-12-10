@@ -1,6 +1,7 @@
 import { Table, tableToIPC } from "apache-arrow";
 import { LoomClient } from "@massivedatascope/loom-front/http";
-import { describeArrowQueryTransportContract, type TransportScenario } from "@massivedatascope/loom-front/testing";
+import type { TransportScenario } from "@massivedatascope/loom-front/testing";
+import { describeArrowQueryTransportContract } from "@massivedatascope/loom-front/testing/vitest";
 import { PeriploQueryTransport } from "../../../src/api/periplo-transport";
 import type { paths } from "../../../src/api/schema";
 
