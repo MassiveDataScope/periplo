@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TypeBadge, type TypeFamily } from "@periplo/core/ui";
+import { TypeBadge, type TypeFamily } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../../brand/icons";
 import type { TableDetail } from "../../../api/table-facts";
 import type { TranslationKey } from "../../../i18n";
 import { describeColumns, familyCounts, formatShare, type SchemaColumn, type TableStats } from "./schema-model";
@@ -66,7 +67,7 @@ export function SchemaPanel({ fields, stats, canInsert, onReveal, onInsert, onCl
       <span className={styles.type}>{column.type}</span>
       {column.partition ? (
         <span className={styles.partition} title={t("schema.partitionKey")}>
-          <Icon name="key" />
+          <BrandIcon name="key" />
           <span className="nt-sr-only">{t("schema.partitionKey")}</span>
         </span>
       ) : null}
@@ -96,7 +97,7 @@ export function SchemaPanel({ fields, stats, canInsert, onReveal, onInsert, onCl
           aria-label={t("schema.insert", { column: column.name })}
           onClick={() => onInsert(column.name)}
         >
-          <Icon name="insert" />
+          <BrandIcon name="insert" />
         </button>
       ) : null}
     </li>
@@ -109,11 +110,11 @@ export function SchemaPanel({ fields, stats, canInsert, onReveal, onInsert, onCl
           {t("schema.columns")} <span className={styles.count}>{columns.length}</span>
         </h3>
         <button type="button" className={styles.iconButton} aria-label={t("data.hideSchema")} title={t("data.hideSchema")} onClick={onClose}>
-          <Icon name="close" />
+          <BrandIcon name="close" />
         </button>
       </div>
       <label className={styles.search}>
-        <Icon name="search" />
+        <BrandIcon name="search" />
         <input
           type="search"
           aria-label={t("schema.search")}

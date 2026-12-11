@@ -51,7 +51,7 @@ export function useRunTasks(dependencies: Dependencies, runId: string | null, op
 
     const fetchTasks = (busyRetried: boolean) => {
       client
-        .GET("/etl/runs/{id}/tasks", { params: { path: { id: runId } }, signal: abort.signal })
+        .api.GET("/etl/runs/{id}/tasks", { params: { path: { id: runId } }, signal: abort.signal })
         .then(({ data }) => {
           if (!data) throw new Error("The tasks response was empty");
           setStored({ id: runId, tasks: { kind: "ready", value: data } });

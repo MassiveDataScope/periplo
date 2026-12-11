@@ -1,6 +1,7 @@
 import { useId, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Dialog, Icon } from "@periplo/core/ui";
+import { Button, Dialog } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import type { Dependencies } from "../../app/dependencies";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { href } from "../../app/routes";
@@ -120,7 +121,7 @@ function PeekBody({ dependencies, preferences, catalog, database, table, sibling
           {t("peek.openTable")}
         </a>
         <button type="button" className={styles.close} aria-label={t("peek.close")} onClick={onClose}>
-          <Icon name="close" />
+          <BrandIcon name="close" />
         </button>
       </TableHeader>
 

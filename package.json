@@ -2,6 +2,6 @@
   "name": "periplo",
   "private": true,
   "license": "AGPL-3.0-only",
-  "workspaces": ["apps/web", "packages/*"],
-  "engines": { "node": ">=22.13" }
+  "workspaces": ["apps/web"],
+  "engines": { "node": ">=24" }
 }

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { BrandIcon } from "../../brand/icons";
 import type { Dependencies } from "../../app/dependencies";
 import { href } from "../../app/routes";
 import { formatCount } from "../../i18n/format";
@@ -131,7 +131,7 @@ export function LakeGlance({ dependencies, catalog, onQuery, onPreview }: LakeGl
             {all.length >= FILTER_FROM ? (
               <div className={styles.filterRow}>
                 <label className={styles.filter}>
-                  <Icon name="search" />
+                  <BrandIcon name="search" />
                   <input
                     type="search"
                     aria-label={t("home.filterDatabases", { layer: name })}
@@ -256,7 +256,7 @@ function DatabaseRow({ dependencies, database, expanded, language, onToggle }: D
         {loadingRows ? <span className={styles.skeleton} /> : rows === undefined ? "—" : formatCount(rows, language, { compact: true })}
       </span>
       <span className={styles.fresh}>{facts.freshness?.lastWrite ? <FreshnessMark value={facts.freshness} /> : null}</span>
-      <Icon name="chevron-right" className={styles.chevron} />
+      <BrandIcon name="chevron-right" className={styles.chevron} />
     </button>
   );
 }

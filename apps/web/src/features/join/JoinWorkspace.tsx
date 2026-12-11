@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { settled, useQuerySession } from "@periplo/core/api/react";
-import type { ResultBuffer } from "@periplo/core/arrow";
-import { Button, ButtonLink, ErrorNotice, Progress, typeFamily } from "@periplo/core/ui";
+import { useQuerySession } from "@massivedatascope/loom-front/react";
+import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { Button, ButtonLink, ColumnType, ErrorNotice, Progress } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import type { PreferencesStore } from "../../app/preferences";
 import { leaveOnClick } from "../../app/leave";
@@ -165,10 +165,10 @@ export function JoinWorkspace({ dependencies, preferences, catalog, database, ta
   const built = def ? buildJoinSql(def) : { ok: false as const, reasons: [] };
   const builtCheck = def ? buildCheckJoinSql(def) : { ok: false as const };
 
-  const checkSettled = settled(checkSession.state, checkGeneration);
+  const checkSettled = checkSession.isCompletedFor(checkGeneration);
   const checkResults: readonly CheckJoinResult[] | null = useMemo(() => {
     if (!checkSettled || checkSession.state.kind !== "completed" || !checkSession.resource) return null;
-    return readCheckJoin(rowsOf(checkSession.resource, checkSession.state.rows), def?.joins.map((step) => step.alias) ?? []);
+    return readCheckJoin(rowsOf(checkSession.resource, checkSession.state.status.rows), def?.joins.map((step) => step.alias) ?? []);
   }, [checkSettled, checkSession.state, checkSession.resource, def]);
 
   const checkState: CheckJoinState = checkPhase === "running" && checkSettled && checkSession.state.kind === "completed" ? "done" : checkPhase;
@@ -290,13 +290,13 @@ export function JoinWorkspace({ dependencies, preferences, catalog, database, ta
             id: `${step.alias}:${pair.right}`,
             fromKey: `${pair.left.alias}:${pair.left.column}`,
             toKey: `${step.alias}:${pair.right}`,
-            family: typeFamily(type),
+            family: ColumnType.parse(type).family,
             suggested: suggestedKeys.has(`${step.alias}:${pair.right}`),
           };
         }),
       )
     : [];
-  const liveWire = drag && drag.moved ? { x1: drag.originX, y1: drag.originY, x2: drag.x, y2: drag.y, family: typeFamily(drag.from.type) } : null;
+  const liveWire = drag && drag.moved ? { x1: drag.originX, y1: drag.originY, x2: drag.x, y2: drag.y, family: ColumnType.parse(drag.from.type).family } : null;
 
   return (
     <div className={styles.page}>

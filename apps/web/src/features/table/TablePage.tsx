@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ButtonLink, ErrorNotice, Progress, TabPanel, Tabs } from "@periplo/core/ui";
+import { Button, ButtonLink, ErrorNotice, Progress, TabPanel, Tabs } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { href, navigate, replaceRoute, TABLE_TABS, type Route, type TableTab } from "../../app/routes";
@@ -73,6 +73,7 @@ export function TablePage({ dependencies, preferences, catalog, database, table,
       </TableHeader>
 
       <Tabs
+        idPrefix="table-sections"
         label={t("table.sections")}
         tabs={TABLE_TABS.map((id) => ({ id, label: t(TAB_LABELS[id]) }))}
         selected={active}
@@ -80,7 +81,7 @@ export function TablePage({ dependencies, preferences, catalog, database, table,
         onSelect={(id) => replaceRoute({ kind: "table", database, table, tab: id as TableTab })}
       />
 
-      <TabPanel tab={active} className={styles.panel}>
+      <TabPanel idPrefix="table-sections" tab={active} className={styles.panel}>
         {detail.kind === "failed" ? <ErrorNotice title={t("table.unreadable")} error={detail.error} /> : null}
         {active === "data" ? (
           <DataTab

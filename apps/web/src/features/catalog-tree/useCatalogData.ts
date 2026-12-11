@@ -28,7 +28,7 @@ export function useCatalogData(dependencies: Dependencies, pollMs: number = POLL
       if (!isAbort(error)) set({ kind: "failed", error: asApiError(error) });
     };
     client
-      .GET("/catalog", { signal })
+      .api.GET("/catalog", { signal })
       .then(({ data }) => {
         if (!data) throw new Error("The catalog response was empty");
         if (publishedAt.current !== null && publishedAt.current !== data.published_at) tableFacts.invalidate();
@@ -37,7 +37,7 @@ export function useCatalogData(dependencies: Dependencies, pollMs: number = POLL
       })
       .catch(failed(setCatalog));
     client
-      .GET("/sources", { signal })
+      .api.GET("/sources", { signal })
       .then(({ data }) => {
         if (!data) throw new Error("The sources response was empty");
         setSources({ kind: "ready", value: data });
@@ -52,7 +52,7 @@ export function useCatalogData(dependencies: Dependencies, pollMs: number = POLL
     const abort = new AbortController();
     const timer = window.setInterval(() => {
       client
-        .GET("/sources", { signal: abort.signal })
+        .api.GET("/sources", { signal: abort.signal })
         .then(({ data }) => {
           if (!data) return;
           setSources({ kind: "ready", value: data });
@@ -72,7 +72,7 @@ export function useCatalogData(dependencies: Dependencies, pollMs: number = POLL
   const reload = useCallback(() => setAttempt((current) => current + 1), []);
   const rediscover = useCallback(() => {
     setPolling(true);
-    client.POST("/discovery").catch(() => undefined);
+    client.api.POST("/discovery").catch(() => undefined);
   }, [client]);
 
   return { catalog, sources, discovering: polling, reload, rediscover };

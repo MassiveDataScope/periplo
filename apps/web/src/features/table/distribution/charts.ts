@@ -1,5 +1,5 @@
 import type { PlotOptions } from "@observablehq/plot";
-import type { TypeFamily } from "@periplo/core/ui";
+import type { TypeFamily } from "@massivedatascope/loom-front/ui";
 import type { Grain } from "../../charts/gaps";
 import { FROM_THE_LOG, INK, PLOT, ROW, base, familyFill, frame, tip, yCount, type Plot } from "../../charts/plot-theme";
 

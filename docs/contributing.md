@@ -20,23 +20,22 @@ To report a vulnerability, do not open an issue: follow {doc}`security`.
 ## Development setup
 
 You need Python 3.14 (3.12 or later is supported) and [uv](https://docs.astral.sh/uv/)
-for the API, Node.js 22 or later and npm for the web console and the UI core, and Docker
+for the API, Node.js 24 or later and npm for the web console, and Docker
 with Compose for the full stack.
 
 ```sh
 (cd apps/api && uv sync)
 npm ci
-make dev        # app on http://localhost:5173, playground on http://localhost:5174
+make dev        # app on http://localhost:5173
 ```
 
 ## Running the checks
 
 ```sh
-make test       # API, UI core and web app tests
+make test       # API and web app tests
 make lint       # ruff and eslint
 make type       # mypy and tsc
 make web-build  # production build of the web app
-make core-e2e   # Playwright end-to-end tests of the UI core
 make docs       # this documentation, built strictly
 ```
 

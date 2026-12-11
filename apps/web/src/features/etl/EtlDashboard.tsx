@@ -1,6 +1,6 @@
 import { useMemo, useRef, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Progress } from "@periplo/core/ui";
+import { ErrorNotice, Progress } from "@massivedatascope/loom-front/ui";
 import type { Loadable } from "../../api/loadable";
 import { useMeasure } from "../../app/useMeasure";
 import { useWorkScrollPadding } from "../shell/Shell";

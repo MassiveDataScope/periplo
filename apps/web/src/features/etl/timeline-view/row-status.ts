@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "../status-swatch";
 import type { TimelineRow } from "../timeline/rows";
 import { EXECUTION_STATUSES, worstStatus, type StatusSummary } from "../timeline/statuses";
 

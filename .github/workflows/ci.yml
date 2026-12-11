@@ -59,10 +59,9 @@ jobs:
       contents: read
     uses: MassiveDataScope/loom-actions/.github/workflows/node-ci.yml@162f79c6b75e77b9f090df823db968cbb93fa817 # v1.13.3
     with:
-      node-version: "22"
-      workspaces: "@periplo/core periplo-web"
-      e2e-command: "npm run test:e2e -w @periplo/core"
-      e2e-workspace-dir: packages/core
+      node-version: "24"
+      # The UI pieces and their browser tests live in @massivedatascope/loom-front.
+      workspaces: "periplo-web"
       codecov: true
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
@@ -82,7 +81,7 @@ jobs:
       # fixtures match their generator. The job has contents: read and no secrets.
       extra-check-command: "python3 scripts/publication_scan.py . && uv run --no-project --with pytest --with pyyaml pytest scripts/tests && node apps/web/dev/fixtures/generate-etl.mjs --check"
       extra-check-python-version: "3.14"
-      extra-check-node-version: "22"
+      extra-check-node-version: "24"
 
   docs:
     permissions:

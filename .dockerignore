@@ -5,7 +5,6 @@
 
 !package.json
 !package-lock.json
-!packages/core/
 !apps/web/
 !apps/api/pyproject.toml
 !apps/api/uv.lock

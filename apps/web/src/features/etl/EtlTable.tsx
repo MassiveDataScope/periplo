@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice } from "@periplo/core/ui";
+import { ErrorNotice } from "@massivedatascope/loom-front/ui";
 import type { EtlSort, EtlSortKey } from "../../app/etl-routes";
 import { href } from "../../app/routes";
 import { formatAge } from "../../i18n/format";

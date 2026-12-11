@@ -24,7 +24,7 @@ not a Developer Certificate of Origin, so you do not need `Signed-off-by` lines.
 You need:
 
 - Python 3.14 (3.12 or later is supported) and [uv](https://docs.astral.sh/uv/) for the API (`apps/api`);
-- Node.js 22 or later and npm for the web app (`apps/web`) and the UI core (`packages/core`);
+- Node.js 24 or later and npm for the web app (`apps/web`);
 - Docker with Compose, to run the full stack.
 
 Install the dependencies:
@@ -37,7 +37,7 @@ npm ci
 Run the stack with live reload against a simulated API:
 
 ```sh
-make dev        # app on http://localhost:5173, playground on http://localhost:5174
+make dev        # app on http://localhost:5173
 make dev-logs
 make dev-down
 ```
@@ -48,11 +48,10 @@ Run the main checks before you open a pull request (CI also runs security scans,
 thresholds and the documentation build):
 
 ```sh
-make test       # API, UI core and web app tests
+make test       # API and web app tests
 make lint       # ruff and eslint
 make type       # mypy and tsc
 make web-build  # production build of the web app
-make core-e2e   # Playwright end-to-end tests of the UI core
 make docs       # documentation site, warnings as errors
 ```
 

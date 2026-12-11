@@ -1580,7 +1580,7 @@
       },
       "ErrorEnvelope": {
         "type": "object",
-        "description": "Normalised client-side by @periplo/core/api; never inspected by screens.",
+        "description": "Normalised client-side by @massivedatascope/loom-front; never inspected by screens.",
         "additionalProperties": true
       },
       "LabelValue": {

@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState, Icon, TitleMark } from "@periplo/core/ui";
+import { EmptyState } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
+import { TitleMark } from "../../brand/TitleMark";
 import type { Brand } from "../../app/brand";
 import type { Dependencies } from "../../app/dependencies";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
@@ -160,7 +162,7 @@ export function Home({ catalog, preferences, dependencies, brand, troubledSource
 
       <div className={styles.jump}>
         <label className={styles.jumpBox}>
-          <Icon name="search" />
+          <BrandIcon name="search" />
           <input
             ref={input}
             type="search"
@@ -247,13 +249,13 @@ export function Home({ catalog, preferences, dependencies, brand, troubledSource
                   href={href({ kind: "discovery" })}
                   aria-label={t("home.review", { subject: issue.subject, message: issue.message })}
                 >
-                  <Icon name={issue.severity === "danger" ? "error" : "alert"} />
+                  <BrandIcon name={issue.severity === "danger" ? "error" : "alert"} />
                   <span className={styles.issueSubject} data-name={issue.named || undefined}>
                     {issue.subject}
                   </span>
                   <span className={styles.issueMessage}>{issue.message}</span>
                   <span className={styles.issueGo}>{t("home.reviewShort")}</span>
-                  <Icon name="chevron-right" />
+                  <BrandIcon name="chevron-right" />
                 </a>
               </li>
             ))}
@@ -273,17 +275,17 @@ export function Home({ catalog, preferences, dependencies, brand, troubledSource
         <h3 className={`nt-overline ${styles.overline}`}>{t("home.start")}</h3>
         <div className={styles.actions}>
           <a className={styles.action} href={href({ kind: "sql" })}>
-            <Icon name="sql" />
+            <BrandIcon name="sql" />
             <span className={styles.actionLabel}>{t("home.newQuery")}</span>
             <span className={styles.actionHint}>{t("home.newQueryHint")}</span>
           </a>
           <button type="button" className={styles.action} onClick={() => input.current?.focus()}>
-            <Icon name="search" />
+            <BrandIcon name="search" />
             <span className={styles.actionLabel}>{t("home.openTable")}</span>
             <span className={styles.actionHint}>{t("home.openTableHint")}</span>
           </button>
           <a className={styles.action} href={href({ kind: "discovery" })}>
-            <Icon name="discovery" />
+            <BrandIcon name="discovery" />
             <span className={styles.actionLabel}>{t("home.seeDiscovery")}</span>
             <span className={styles.actionHint}>{t("home.seeDiscoveryHint")}</span>
           </a>

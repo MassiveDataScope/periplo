@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TitleMark } from "@periplo/core/ui";
+import { BrandIcon } from "../../brand/icons";
+import { TitleMark } from "../../brand/TitleMark";
 import { href } from "../../app/routes";
 import { tableKey, type Catalog } from "../catalog-tree/catalog-model";
 import { matchTokens } from "../catalog-tree/names";
@@ -34,7 +35,7 @@ export function JoinStart({ catalog, suggested }: { catalog: Catalog | null; sug
         <li>{t("join.step3")}</li>
       </ol>
       <label className={styles.finder}>
-        <Icon name="search" />
+        <BrandIcon name="search" />
         <input type="search" autoFocus aria-label={t("join.pickBase")} placeholder={t("join.pickPlaceholder")} value={search} onChange={(event) => setSearch(event.target.value)} />
       </label>
       {search.trim() === "" && starters.length > 0 ? (

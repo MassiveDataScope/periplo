@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Dependencies } from "../../../../src/app/dependencies";
@@ -9,7 +9,7 @@ afterEach(cleanup);
 const allowed = { operate_enabled: true, archive_enabled: true };
 
 function dependenciesWith(POST: ReturnType<typeof vi.fn>): Dependencies {
-  return { client: { POST } } as unknown as Dependencies;
+  return { client: { api: { POST } } } as unknown as Dependencies;
 }
 
 describe("useEtlRowActions", () => {

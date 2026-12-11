@@ -38,7 +38,7 @@ async function renderNeighbours(runId: string, loaded: readonly FlowRun[] = runs
   );
   render(
     <I18nextProvider i18n={i18n}>
-      <RunNeighbours dependencies={{ client: { GET } } as unknown as Dependencies} etl="daily" runId={runId} />
+      <RunNeighbours dependencies={{ client: { api: { GET } } } as unknown as Dependencies} etl="daily" runId={runId} />
     </I18nextProvider>,
   );
   await act(async () => {});

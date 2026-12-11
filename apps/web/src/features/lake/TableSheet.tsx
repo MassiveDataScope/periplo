@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { BrandIcon } from "../../brand/icons";
 import type { Dependencies } from "../../app/dependencies";
 import type { LastQuery } from "../../app/preferences";
 import { href } from "../../app/routes";
@@ -62,7 +62,7 @@ export function TableSheet({
       {compact ? null : (
         <div className={styles.toolbar}>
           <label className={styles.filter}>
-            <Icon name="search" />
+            <BrandIcon name="search" />
             <input
               type="search"
               aria-label={t("sheet.filterTables")}

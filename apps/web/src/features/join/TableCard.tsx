@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon, TypeBadge, isIdentifierName, typeFamily } from "@periplo/core/ui";
+import { Column, ColumnType, TypeBadge } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
 import type { TranslationKey } from "../../i18n";
 import { matchTokens } from "../catalog-tree/names";
 import { canPair, type JoinKind, type JoinPairSide, type JoinTable } from "./join-model";
@@ -101,7 +102,7 @@ export function TableCard({
   const likelyMatches = useMemo(() => {
     if (!armed || armedHere) return [];
     return listed
-      .filter((column) => canPair(armed.type, column.type) && (column.name === armed.column || isIdentifierName(column.name) || isIdentifierName(armed.column)))
+      .filter((column) => canPair(armed.type, column.type) && (column.name === armed.column || new Column(column.name, ColumnType.parse(column.type)).isIdentifier || new Column(armed.column, ColumnType.parse(armed.type)).isIdentifier))
       .slice(0, LIKELY_MATCHES);
   }, [armed, armedHere, listed]);
 
@@ -184,7 +185,7 @@ export function TableCard({
           onPointerDown={(event) => onRowPointerDown(event, column)}
           onPointerUp={() => onDragEnd({ alias, column: column.name, type: column.type })}
         >
-          <TypeBadge family={typeFamily(column.type)} />
+          <TypeBadge family={ColumnType.parse(column.type).family} />
           <span className={styles.mono}>{column.name}</span>
           <span className={styles.dim}>{column.type}</span>
         </button>
@@ -201,7 +202,7 @@ export function TableCard({
         </span>
         {onRemoveTable ? (
           <button type="button" className={styles.iconButton} aria-label={t("join.removeTable", { table: table.table })} onClick={onRemoveTable}>
-            <Icon name="close" />
+            <BrandIcon name="close" />
           </button>
         ) : null}
       </header>
@@ -233,7 +234,7 @@ export function TableCard({
               className={styles.bandRow}
               data-suggested={bandRow.suggested}
             >
-              <TypeBadge family={typeFamily(table.columns.find((column) => column.name === bandRow.column)?.type ?? "")} variant="plain" />
+              <TypeBadge family={ColumnType.parse(table.columns.find((column) => column.name === bandRow.column)?.type ?? "").family} variant="plain" />
               <span className={styles.mono}>
                 {alias}.{bandRow.column} = {bandRow.otherAlias}.{bandRow.otherColumn}
               </span>
@@ -249,7 +250,7 @@ export function TableCard({
                 }}
                 onClick={bandRow.remove}
               >
-                <Icon name="close" />
+                <BrandIcon name="close" />
               </button>
             </li>
           ))}
@@ -278,7 +279,7 @@ export function TableCard({
       </div>
 
       <label className={styles.finder}>
-        <Icon name="search" />
+        <BrandIcon name="search" />
         <input
           ref={finder}
           type="search"
@@ -311,7 +312,7 @@ export function TableCard({
                 onClick={() => click(column)}
                 onPointerUp={() => onDragEnd({ alias, column: column.name, type: column.type })}
               >
-                <TypeBadge family={typeFamily(column.type)} variant="plain" />
+                <TypeBadge family={ColumnType.parse(column.type).family} variant="plain" />
                 <span className={styles.mono}>{column.name}</span>
               </button>
             </li>

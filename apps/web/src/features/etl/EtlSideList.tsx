@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice, Icon, Progress, StatusSwatch } from "@periplo/core/ui";
+import { ErrorNotice, Progress } from "@massivedatascope/loom-front/ui";
+import { BrandIcon } from "../../brand/icons";
+import { StatusSwatch } from "./status-swatch";
 import type { Loadable } from "../../api/loadable";
 import { href } from "../../app/routes";
 import { formatAge } from "../../i18n/format";
@@ -79,7 +81,7 @@ export function EtlSideList({
         </div>
         {onDashboard ? null : (
           <label className={styles.searchBox}>
-            <Icon name="search" />
+            <BrandIcon name="search" />
             <input
               ref={filterRef}
               type="search"

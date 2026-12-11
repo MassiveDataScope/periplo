@@ -45,16 +45,16 @@ function key(database: string, table: string): string {
 async function loadPart(client: PeriploClient, database: string, table: string, part: FactPart, signal: AbortSignal): Promise<unknown> {
   const params = { path: { database, table } };
   if (part === "detail") {
-    const { data } = await client.GET("/catalog/tables/{database}/{table}", { params, signal });
+    const { data } = await client.api.GET("/catalog/tables/{database}/{table}", { params, signal });
     if (!data) throw new Error("The table description was empty");
     return data;
   }
   if (part === "stats") {
-    const { data } = await client.GET("/catalog/tables/{database}/{table}/stats", { params, signal });
+    const { data } = await client.api.GET("/catalog/tables/{database}/{table}/stats", { params, signal });
     if (!data) throw new Error("The table stats were empty");
     return data;
   }
-  const { data } = await client.GET("/catalog/tables/{database}/{table}/history", { params, signal });
+  const { data } = await client.api.GET("/catalog/tables/{database}/{table}/history", { params, signal });
   if (!data) throw new Error("The table history was empty");
   return data.entries;
 }

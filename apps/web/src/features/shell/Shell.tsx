@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { BrandIcon } from "../../brand/icons";
 import { MAX_CATALOG_WIDTH, MIN_CATALOG_WIDTH, usePreferences, type PreferencesStore } from "../../app/preferences";
 import { useMediaQuery } from "../../app/useMediaQuery";
 import { useScrollRestoration } from "./useScrollRestoration";
@@ -155,7 +155,7 @@ export function Shell({ ref, preferences, rail, column, columnTexts, stripLabel,
               aria-controls={SIDE_COLUMN_ID}
               onClick={close}
             >
-              <Icon name="sidebar" />
+              <BrandIcon name="sidebar" />
             </button>
             {column}
           </>
@@ -169,7 +169,7 @@ export function Shell({ ref, preferences, rail, column, columnTexts, stripLabel,
             aria-controls={SIDE_COLUMN_ID}
             onClick={bring}
           >
-            <Icon name="catalog" />
+            <BrandIcon name="catalog" />
             <span className={styles.stripLabel}>{stripLabel}</span>
           </button>
         )}

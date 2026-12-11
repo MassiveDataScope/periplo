@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { StatusSwatch } from "@periplo/core/ui";
+import { StatusSwatch } from "./status-swatch";
 import { href } from "../../app/routes";
 import { formatMoment } from "../../i18n/format";
 import { lastRunsLayout, type LastRunBar } from "./last-runs";
@@ -103,7 +103,7 @@ function RunBar({ bar, selected }: { readonly bar: LastRunBar; readonly selected
             <StatusSwatch
               key={piece.index}
               status={piece.status}
-              superseded={piece.superseded}
+              isSuperseded={piece.superseded}
               shape="bar"
               className={styles.attempt}
               style={{ flexGrow: piece.share }}

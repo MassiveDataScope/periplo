@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import { useTranslation } from "react-i18next";
-import { Button, ErrorNotice } from "@periplo/core/ui";
+import { Button, ErrorNotice } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { archiveWarning, chainNeighbours } from "./archive";
 import { ArchivedWhen, ArchiveWarningText } from "./ArchiveWords";

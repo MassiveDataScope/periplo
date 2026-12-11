@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { StatusSwatch } from "@periplo/core/ui";
+import { StatusSwatch } from "./status-swatch";
 import { href } from "../../app/routes";
 import { formatClock } from "../../i18n/format";
 import type { StuckRun } from "./attention";

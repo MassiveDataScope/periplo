@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { settled, useQuerySession } from "@periplo/core/api/react";
-import type { ResultBuffer } from "@periplo/core/arrow";
-import { Button, ErrorNotice, Progress, TypeBadge, typeFamily } from "@periplo/core/ui";
+import { useQuerySession } from "@massivedatascope/loom-front/react";
+import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { Button, ColumnType, ErrorNotice, Progress, TypeBadge } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../../app/dependencies";
 import type { TranslationKey } from "../../../i18n";
 import { formatBytes, formatCount } from "../../../i18n/format";
@@ -121,7 +121,7 @@ export function DistributionTab({ dependencies, database, table, fields, stats }
 
   // A result only counts once it answers this choice's own request: the generation the run
   // started ties the buffer's contents to the request that produced them.
-  const resultSettled = chosen !== null && settled(state, chosen.generation);
+  const resultSettled = chosen !== null && session.isCompletedFor(chosen.generation);
 
   useEffect(() => {
     if (chosen?.phase !== "profile" || !resultSettled || !resource || rows === 0) return;
@@ -133,7 +133,7 @@ export function DistributionTab({ dependencies, database, table, fields, stats }
   }, [chosen, resultSettled, resource, rows]);
 
   const ready = chosen?.phase === "chart" && resultSettled && resource !== null;
-  const family = chosen ? typeFamily(chosen.type) : "nested";
+  const family = chosen ? ColumnType.parse(chosen.type).family : "nested";
 
   const buckets = useMemo(() => (ready && chosen.kind === "histogram" ? readBuckets(resource, rows) : []), [ready, chosen, resource, rows]);
   const periods = useMemo<Period[]>(
@@ -237,7 +237,7 @@ export function DistributionTab({ dependencies, database, table, fields, stats }
                   title={kind === null ? t("distribution.unsupported") : field.type}
                   onClick={() => choose(field.name, field.type)}
                 >
-                  <TypeBadge family={typeFamily(field.type)} />
+                  <TypeBadge family={ColumnType.parse(field.type).family} />
                   <span className={styles.columnName}>{field.name}</span>
                 </button>
               </li>

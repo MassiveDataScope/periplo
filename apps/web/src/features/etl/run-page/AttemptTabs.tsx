@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { StatusSwatch, TabPanel, Tabs } from "@periplo/core/ui";
+import { TabPanel, Tabs } from "@massivedatascope/loom-front/ui";
+import { StatusSwatch } from "../status-swatch";
 import type { components } from "../../../api/schema";
 import { STATE_LABELS } from "../parts";
 import { statusOf } from "../run-state";
@@ -42,8 +43,8 @@ export function AttemptTabs({ attempts, selected, onSelect, children }: AttemptT
   };
   return (
     <>
-      <Tabs label={t("etl.run.attempts")} tabs={tabs} selected={tabId(current)} onSelect={select} />
-      <TabPanel tab={tabId(current)}>{children}</TabPanel>
+      <Tabs idPrefix="run-attempts" label={t("etl.run.attempts")} tabs={tabs} selected={tabId(current)} onSelect={select} />
+      <TabPanel idPrefix="run-attempts" tab={tabId(current)}>{children}</TabPanel>
     </>
   );
 }

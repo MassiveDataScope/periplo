@@ -1,4 +1,4 @@
-.PHONY: api-test api-coverage api-lint api-type core-test core-coverage core-lint core-type core-e2e web-test web-coverage web-lint web-type web-build docs test coverage lint type build up dev dev-real dev-down dev-logs
+.PHONY: api-test api-coverage api-lint api-type web-test web-coverage web-lint web-type web-build docs test coverage lint type build up dev dev-real dev-down dev-logs
 
 api-test:
 	cd apps/api && uv run pytest
@@ -13,21 +13,6 @@ api-lint:
 
 api-type:
 	cd apps/api && uv run mypy src tests
-
-core-test:
-	npm run test -w @periplo/core
-
-core-coverage:
-	npm run test:coverage -w @periplo/core
-
-core-lint:
-	npm run lint -w @periplo/core
-
-core-type:
-	npm run typecheck -w @periplo/core
-
-core-e2e:
-	npm run test:e2e -w @periplo/core
 
 web-test:
 	npm run test -w periplo-web
@@ -50,14 +35,14 @@ docs:
 	uv run --project apps/api --locked --with-requirements docs/requirements.txt \
 	  sphinx-build -E -W --keep-going -b html docs docs/_build/html
 
-test: api-test core-test web-test
+test: api-test web-test
 
-# apps/api/coverage.xml plus packages/core/coverage/lcov.info and apps/web/coverage/lcov.info.
-coverage: api-coverage core-coverage web-coverage
+# apps/api/coverage.xml plus apps/web/coverage/lcov.info.
+coverage: api-coverage web-coverage
 
-lint: api-lint core-lint web-lint
+lint: api-lint web-lint
 
-type: api-type core-type web-type
+type: api-type web-type
 
 build:
 	docker compose build
@@ -68,7 +53,7 @@ up:
 # Live-reloading UI in containers against a simulated API (docker-compose.dev.yml).
 dev:
 	docker compose -f docker-compose.dev.yml up -d
-	@echo "app: http://localhost:5173  playground: http://localhost:5174"
+	@echo "app: http://localhost:5173"
 
 # Same UI, but against the real API and the sources of config/sources.local.yaml, read-only.
 # Temporary credentials come from the AWS CLI profile and only live in this process.

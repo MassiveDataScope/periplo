@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import type { TableDetail, TableFactsSnapshot, TableFactsStore } from "../../../../src/api/table-facts";
 import { readJoinTable } from "../../../../src/features/join/join-tables";
 

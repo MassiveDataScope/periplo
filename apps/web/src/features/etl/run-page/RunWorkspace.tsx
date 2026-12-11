@@ -1,6 +1,6 @@
 import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { TabPanel, Tabs } from "@periplo/core/ui";
+import { TabPanel, Tabs } from "@massivedatascope/loom-front/ui";
 import { useMediaQuery } from "../../../app/useMediaQuery";
 import { readSplit, writeSplit } from "./split-ratio";
 import { SplitDivider } from "./SplitDivider";
@@ -70,6 +70,7 @@ function Tabbed({ logsOpen, onLogsChange, timeline, log }: RunWorkspaceProps) {
   return (
     <div className={styles.tabbed} data-log={logsOpen ? "open" : "closed"}>
       <Tabs
+        idPrefix="run-sections"
         label={t("etl.runPage.views")}
         tabs={[
           { id: "timeline", label: t("etl.runPage.timelineTab") },
@@ -78,7 +79,7 @@ function Tabbed({ logsOpen, onLogsChange, timeline, log }: RunWorkspaceProps) {
         selected={selected}
         onSelect={(id) => onLogsChange(id === "log")}
       />
-      <TabPanel tab={selected} className={styles.pane}>
+      <TabPanel idPrefix="run-sections" tab={selected} className={styles.pane}>
         {logsOpen ? log : timeline}
       </TabPanel>
     </div>

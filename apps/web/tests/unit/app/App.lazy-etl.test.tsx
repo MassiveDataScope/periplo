@@ -1,9 +1,11 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nextProvider } from "react-i18next";
+import { NoticeCenter } from "@massivedatascope/loom-front/core";
 import catalogFixture from "../../../dev/fixtures/catalog.before.json";
 import sourcesFixture from "../../../dev/fixtures/sources.json";
 import { App } from "../../../src/app/App";
+import { NoticesContext } from "../../../src/app/notices";
 import { createDependencies } from "../../../src/app/dependencies";
 import { appHistory } from "../../../src/app/history";
 import { createPreferences } from "../../../src/app/preferences";
@@ -58,7 +60,9 @@ describe("App's ETL section", () => {
   it("loads the ETL views only once an ETL route is on screen", async () => {
     render(
       <I18nextProvider i18n={i18n}>
-        <App dependencies={createDependencies({ baseUrl: "http://periplo.test/api/v1", fetch: fetchStub })} preferences={createPreferences(undefined)} />
+        <NoticesContext value={new NoticeCenter()}>
+          <App dependencies={createDependencies({ baseUrl: "http://periplo.test/api/v1", fetch: fetchStub })} preferences={createPreferences(undefined)} />
+        </NoticesContext>
       </I18nextProvider>,
     );
     await screen.findByRole("tree", { name: "Tables" });

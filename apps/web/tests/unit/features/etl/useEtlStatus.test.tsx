@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Dependencies } from "../../../../src/app/dependencies";
@@ -7,7 +7,7 @@ import { useEtlStatus, type EtlStatus } from "../../../../src/features/etl/useEt
 const status: EtlStatus = { configured: true, operate_enabled: false, archive_enabled: false, archive_mode: "process", facets: {} };
 
 function fakeDependencies(GET: ReturnType<typeof vi.fn>): { dependencies: Dependencies; GET: ReturnType<typeof vi.fn> } {
-  return { dependencies: { client: { GET } } as unknown as Dependencies, GET };
+  return { dependencies: { client: { api: { GET } } } as unknown as Dependencies, GET };
 }
 
 afterEach(cleanup);

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Icon, type IconName, type Theme } from "@periplo/core/ui";
+import { type Theme } from "@massivedatascope/loom-front/ui";
+import { BrandIcon, type BrandIconName } from "../../brand/icons";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { isEtlRoute } from "../../app/etl-routes";
 import { href, type Route } from "../../app/routes";
@@ -33,7 +34,7 @@ function sectionOf(route: Route): Route["kind"] {
   return isEtlRoute(route) ? "etl" : route.kind;
 }
 
-const THEME_ICONS: Record<Theme, IconName> = {
+const THEME_ICONS: Record<Theme, BrandIconName> = {
   system: "monitor",
   light: "sun",
   dark: "moon",
@@ -55,9 +56,9 @@ export function NavRail({ preferences, route, troubled, etl, theme, brand, onThe
   const discoveryLabel = troubled > 0 ? t("nav.discoveryAttention", { count: troubled }) : t("nav.discovery");
 
   const current = sectionOf(route);
-  const section = (kind: SectionKind, icon: IconName, label: string, badge = false, shown = label) => (
+  const section = (kind: SectionKind, icon: BrandIconName, label: string, badge = false, shown = label) => (
     <a className={styles.item} href={href({ kind })} aria-label={label} title={label} aria-current={current === kind ? "page" : undefined}>
-      <Icon name={icon} />
+      <BrandIcon name={icon} />
       <span className={styles.label}>{shown}</span>
       {badge ? <span aria-hidden="true" className={styles.badge} /> : null}
     </a>
@@ -90,7 +91,7 @@ export function NavRail({ preferences, route, troubled, etl, theme, brand, onThe
           aria-controls={SIDE_COLUMN_ID}
           onClick={onCatalog}
         >
-          <Icon name="catalog" />
+          <BrandIcon name="catalog" />
           <span className={styles.label}>{t("nav.catalog")}</span>
         </button>
         {section("sql", "sql", t("nav.sql"))}
@@ -99,15 +100,15 @@ export function NavRail({ preferences, route, troubled, etl, theme, brand, onThe
         {section("discovery", "discovery", discoveryLabel, troubled > 0, t("nav.discovery"))}
       </nav>
       <p className={styles.seal} title={t("nav.readOnlyHint")}>
-        <Icon name="lock" />
+        <BrandIcon name="lock" />
         <span className={styles.label}>{t("nav.readOnly")}</span>
       </p>
       <div className={styles.tools}>
         <button type="button" className={styles.tool} aria-label={t("nav.search")} aria-keyshortcuts="Control+K Meta+K" title={t("nav.commandPalette")} onClick={onSearch}>
-          <Icon name="search" />
+          <BrandIcon name="search" />
         </button>
         <button type="button" className={styles.tool} aria-label={t("nav.theme", { theme })} title={t("nav.theme", { theme })} onClick={onThemeToggle}>
-          <Icon name={THEME_ICONS[theme]} />
+          <BrandIcon name={THEME_ICONS[theme]} />
         </button>
         {narrow ? null : (
           <button
@@ -118,7 +119,7 @@ export function NavRail({ preferences, route, troubled, etl, theme, brand, onThe
             aria-expanded={!railCollapsed}
             onClick={() => preferences.update({ railCollapsed: !railCollapsed })}
           >
-            <Icon name="sidebar" />
+            <BrandIcon name="sidebar" />
           </button>
         )}
       </div>

@@ -1,4 +1,4 @@
-import { StatusSwatch, type ExecutionStatus } from "@periplo/core/ui";
+import { StatusSwatch, type ExecutionStatus } from "../status-swatch";
 import type { RowBar, TimelineRow } from "../timeline/rows";
 import type { StripSegment } from "../timeline/strip";
 import { rowStatus } from "./row-status";
@@ -30,7 +30,7 @@ function Bar({ bar, status, superseded }: { readonly bar: RowBar; readonly statu
       data-emphasised={bar.emphasised}
       style={{ insetInlineStart: bar.x, inlineSize: bar.width }}
     >
-      <StatusSwatch status={status} shape="bar" superseded={superseded} className={styles.fill} />
+      <StatusSwatch status={status} shape="bar" isSuperseded={superseded} className={styles.fill} />
     </span>
   );
 }

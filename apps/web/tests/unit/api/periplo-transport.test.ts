@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { tableFromArrays, tableToIPC } from "apache-arrow";
-import { ApiError, createLoomClient, createQueryController } from "@periplo/core/api";
-import { createResultBuffer } from "@periplo/core/arrow";
-import { createPeriploTransport } from "../../../src/api/periplo-transport";
+import { ArrowQueryController } from "@massivedatascope/loom-front/arrow";
+import { ApiError } from "@massivedatascope/loom-front/core";
+import { LoomClient } from "@massivedatascope/loom-front/http";
+import { ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { PeriploQueryTransport } from "../../../src/api/periplo-transport";
 import type { paths } from "../../../src/api/schema";
 
 const QUERY_ID = "0b9f6a3e-4a53-4c1e-9d0b-0d3f6f1c2a11";
@@ -24,11 +26,11 @@ function server(routes: Record<string, (request: Request) => Response | Promise<
     if (!route) throw new Error(`unexpected request ${key}`);
     return route(request);
   });
-  const client = createLoomClient<paths>({ baseUrl: "http://periplo.test/api/v1", fetch: fetchMock });
-  return { calls, transport: createPeriploTransport(client) };
+  const client = new LoomClient<paths>({ baseUrl: "http://periplo.test/api/v1", fetch: fetchMock });
+  return { calls, transport: new PeriploQueryTransport(client) };
 }
 
-describe("createPeriploTransport", () => {
+describe("PeriploQueryTransport", () => {
   it("posts the query, exposes the server id and decodes the Arrow stream", async () => {
     let body: unknown;
     const { transport } = server({
@@ -123,11 +125,11 @@ describe("createPeriploTransport", () => {
       [`DELETE /api/v1/queries/${QUERY_ID}`]: () => new Response(null, { status: 202 }),
     });
 
-    expect(await transport.status(QUERY_ID, new AbortController().signal)).toEqual({
+    expect(await transport.status(QUERY_ID, { signal: new AbortController().signal })).toEqual({
       state: "completed",
       rows: 2,
       bytes: 512,
-      truncated: true,
+      isTruncated: true,
       snapshots: { orders: 4 },
       error: null,
     });
@@ -141,8 +143,8 @@ describe("createPeriploTransport", () => {
       [`GET /api/v1/queries/${QUERY_ID}`]: () =>
         Response.json({ id: QUERY_ID, state: "completed", rows: 2, bytes: 512, truncated: false, snapshots: { orders: 4 }, error: null }),
     });
-    const buffer = createResultBuffer();
-    const controller = createQueryController({ transport, sink: buffer });
+    const buffer = new ResultBuffer();
+    const controller = new ArrowQueryController({ transport, sink: buffer });
 
     const finished = new Promise<void>((resolve) =>
       controller.subscribe(() => {
@@ -153,7 +155,7 @@ describe("createPeriploTransport", () => {
     controller.run("select id from orders");
     await finished;
 
-    expect(controller.getState()).toMatchObject({ kind: "completed", queryId: QUERY_ID, rows: 2, snapshots: { orders: 4 } });
+    expect(controller.getState()).toMatchObject({ kind: "completed", queryId: QUERY_ID, status: { rows: 2, snapshots: { orders: 4 } } });
     expect(buffer.getSnapshot()).toMatchObject({ rowCount: 2, completeness: "complete" });
     expect(buffer.cell(0, 0).text).toBe("9007199254740993");
   });

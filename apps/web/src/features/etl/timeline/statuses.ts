@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "../status-swatch";
 
 /**
  * What the timeline asks of a status — always `statusOf`'s, the one mapping from the orchestrator's state to what

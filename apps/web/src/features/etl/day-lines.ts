@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "./status-swatch";
 import type { components } from "../../api/schema";
 import { spanOnAxis, type AxisSpan, type DayWindow } from "./day-axis";
 

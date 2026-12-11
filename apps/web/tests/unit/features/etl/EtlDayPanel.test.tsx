@@ -146,7 +146,7 @@ function renderPanel({
   running = [liveSlow],
 }: PanelOptions = {}): Rendered {
   const POST = vi.fn().mockResolvedValue({ data: { ...failing, schedule_inactive: false } });
-  const dependencies = { client: { GET: vi.fn(), POST } } as unknown as Dependencies;
+  const dependencies = { client: { api: { GET: vi.fn(), POST } } } as unknown as Dependencies;
   // The dashboard keeps the unfolded strips in its URL; here, a plain state stands in for it.
   function Harness() {
     const [open, setOpen] = useState<readonly string[]>([]);

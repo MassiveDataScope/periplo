@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import type { QueryExecution } from "@periplo/core/api";
-import type { ResultBuffer } from "@periplo/core/arrow";
-import { Button } from "@periplo/core/ui";
+import type { QueryExecution } from "@massivedatascope/loom-front/arrow";
+import type { ResultBuffer } from "@massivedatascope/loom-front/arrow";
+import { Button } from "@massivedatascope/loom-front/ui";
 import { usePreferences, type PreferencesStore } from "../../../app/preferences";
 import { isBusy } from "../../../api/status-mapping";
 import { QueryEditor, type QueryEditorHandle } from "../../query/QueryEditor";

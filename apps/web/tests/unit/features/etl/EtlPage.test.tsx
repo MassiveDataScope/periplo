@@ -137,7 +137,7 @@ function renderPage({ one = etl, list = listOf(one), status = operator, selected
     return Promise.reject(new Error(`unexpected GET ${path}`));
   });
   const onListChanged = vi.fn();
-  const dependencies = { client: { GET, POST } } as unknown as Dependencies;
+  const dependencies = { client: { api: { GET, POST } } } as unknown as Dependencies;
   const props = { one, dependencies, status, onListChanged, selectedRunId, onRunOnceTaken: vi.fn() };
   const { rerender } = render(page({ ...props, list }));
   return { GET, POST, onListChanged, showList: (next: Loadable<EtlList>) => rerender(page({ ...props, list: next })) };
@@ -320,7 +320,7 @@ describe("EtlPage", () => {
 
   it("opens the Run-once form once with the values a link carried, StrictMode or not, and has the console drop them", async () => {
     const onRunOnceTaken = vi.fn();
-    const dependencies = { client: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } as unknown as Dependencies;
+    const dependencies = { client: { api: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } } as unknown as Dependencies;
     const props = { one: etl, dependencies, status: operator, list: listOf(etl), onListChanged: vi.fn(), selectedRunId: null, onRunOnceTaken };
     const { rerender } = render(<StrictMode>{page({ ...props, runOnce: { ...etl.parameters, feed: "backfill" } })}</StrictMode>);
     const dialog = await screen.findByRole("dialog", { name: "Run customer_facts once" });
@@ -336,7 +336,7 @@ describe("EtlPage", () => {
   });
 
   it("takes the same values once, even when the console hands them over again as a new object", async () => {
-    const dependencies = { client: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } as unknown as Dependencies;
+    const dependencies = { client: { api: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } } as unknown as Dependencies;
     const props = { one: etl, dependencies, status: operator, list: listOf(etl), onListChanged: vi.fn(), selectedRunId: null, onRunOnceTaken: vi.fn() };
     const { rerender } = render(page({ ...props, runOnce: { feed: "backfill" } }));
     const dialog = await screen.findByRole("dialog", { name: "Run customer_facts once" });
@@ -353,7 +353,7 @@ describe("EtlPage", () => {
 
   it("says a link's values were not used where the console may not run ETLs, and has them dropped", async () => {
     const onRunOnceTaken = vi.fn();
-    const dependencies = { client: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } as unknown as Dependencies;
+    const dependencies = { client: { api: { GET: vi.fn().mockResolvedValue({ data: { runs } }), POST: vi.fn() } } } as unknown as Dependencies;
     render(
       <StrictMode>
         {page({

@@ -3,12 +3,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { tableFromArrays, tableToIPC } from "apache-arrow";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nextProvider } from "react-i18next";
-import { themeBootstrapSnippet } from "@periplo/core/ui";
+import { NoticeCenter } from "@massivedatascope/loom-front/core";
 import catalogBefore from "../../../dev/fixtures/catalog.before.json";
 import catalogAfter from "../../../dev/fixtures/catalog.after.json";
 import sourcesFixture from "../../../dev/fixtures/sources.json";
 import etlFixture from "../../../dev/fixtures/etl.json";
 import { App } from "../../../src/app/App";
+import { NoticesContext } from "../../../src/app/notices";
+import { periploTheme } from "../../../src/app/theme";
 import { createDependencies } from "../../../src/app/dependencies";
 import { appHistory } from "../../../src/app/history";
 import { createPreferences, type PreferencesStore } from "../../../src/app/preferences";
@@ -46,6 +48,9 @@ beforeAll(() => {
     configurable: true,
     get: () => 400,
   });
+  // @tanstack/virtual-core >= 3.19 sizes the scroll container by its client box.
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 800 });
+  Object.defineProperty(HTMLElement.prototype, "clientHeight", { configurable: true, get: () => 400 });
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -225,7 +230,9 @@ function renderApp(api = fakeApi(), preferences: PreferencesStore = createPrefer
   render(
     <StrictMode>
       <I18nextProvider i18n={i18n}>
-        <App dependencies={api.dependencies} preferences={preferences} />
+        <NoticesContext value={new NoticeCenter()}>
+          <App dependencies={api.dependencies} preferences={preferences} />
+        </NoticesContext>
       </I18nextProvider>
     </StrictMode>,
   );
@@ -1433,6 +1440,6 @@ describe("App", () => {
   it("keeps the inline theme script identical to the core snippet", async () => {
     const { readFileSync } = await import("node:fs");
     const { join } = await import("node:path");
-    expect(readFileSync(join(import.meta.dirname, "..", "..", "..", "index.html"), "utf8")).toContain(themeBootstrapSnippet);
+    expect(readFileSync(join(import.meta.dirname, "..", "..", "..", "index.html"), "utf8")).toContain(periploTheme.bootstrapSnippet() ?? "no snippet");
   });
 });

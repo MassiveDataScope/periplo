@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import type { Dependencies } from "../../app/dependencies";
 import { asApiError, isAbort } from "../../api/loadable";
 import type { components } from "../../api/schema";
@@ -131,7 +131,7 @@ export function useLogs(dependencies: Dependencies, options: UseLogsOptions): Lo
     const asked = sources.current;
     setLogs(INITIAL);
     const firstPage = (source: LogSource) =>
-      client.GET("/etl/runs/{id}/logs", { params: { path: { id: runId }, query: buildQuery(source, q, minLevel) }, signal: abort.signal });
+      client.api.GET("/etl/runs/{id}/logs", { params: { path: { id: runId }, query: buildQuery(source, q, minLevel) }, signal: abort.signal });
     Promise.all(asked.map(firstPage))
       .then((answers) => {
         const pages = answers.map(({ data }) => {
@@ -173,7 +173,7 @@ export function useLogs(dependencies: Dependencies, options: UseLogsOptions): Lo
             const source = sources.current[index];
             if (source === undefined) break;
             const query = buildQuery(source, q, minLevel);
-            const { data } = await client.GET("/etl/runs/{id}/logs", { params: { path: { id: runId }, query }, signal });
+            const { data } = await client.api.GET("/etl/runs/{id}/logs", { params: { path: { id: runId }, query }, signal });
             if (signal.aborted) return false;
             if (!data) throw new Error("The log page response was empty");
             const merged = mergeEntries(entries.current, data.entries);

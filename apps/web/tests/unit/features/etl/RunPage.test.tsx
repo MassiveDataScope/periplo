@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nextProvider } from "react-i18next";
@@ -118,7 +118,7 @@ function fakeClient({
     return Promise.reject(new Error(`unexpected GET ${path}`));
   });
   const POST = vi.fn(() => Promise.resolve({ data: typeof run === "function" ? run() : run }));
-  const dependencies = { client: { GET, POST } } as unknown as Dependencies;
+  const dependencies = { client: { api: { GET, POST } } } as unknown as Dependencies;
   const callsTo = (target: string) => GET.mock.calls.filter(([path]) => path === target).length;
   return { dependencies, callsTo, POST };
 }

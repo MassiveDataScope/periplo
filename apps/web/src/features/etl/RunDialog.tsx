@@ -1,7 +1,7 @@
-import type { ApiError } from "@periplo/core/api";
+import type { ApiError } from "@massivedatascope/loom-front/core";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Dialog, ErrorNotice } from "@periplo/core/ui";
+import { Button, Dialog, ErrorNotice } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { asApiError, isAbort } from "../../api/loadable";
 import { sameJson } from "../../app/json-object";
@@ -110,7 +110,7 @@ function RunOnceForm({ dependencies, etl, titleId, initialParameters, onClose, o
     const abort = new AbortController();
     inFlight.current = abort;
     try {
-      const { data } = await client.POST("/etl/{name}/runs", { params: { path: { name: etl.name } }, body: { parameters: built.value }, signal: abort.signal });
+      const { data } = await client.api.POST("/etl/{name}/runs", { params: { path: { name: etl.name } }, body: { parameters: built.value }, signal: abort.signal });
       if (!data) throw new Error("The run response was empty");
       onLaunched(data);
       onClose();

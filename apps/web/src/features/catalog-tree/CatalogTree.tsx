@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@periplo/core/ui";
+import { BrandIcon } from "../../brand/icons";
 import { usePreferences, type PreferencesStore } from "../../app/preferences";
 import { href, navigate, parseRoute, type Route } from "../../app/routes";
 import { buildExplorerTree, tableKey, type Catalog, type ExplorerDatabase, type ExplorerGroup } from "./catalog-model";
@@ -272,7 +272,7 @@ export function CatalogTree({ catalog, route, preferences, filterRef, onInsert }
           </span>
         </div>
         <label className={styles.searchBox}>
-          <Icon name="search" />
+          <BrandIcon name="search" />
           <input
             ref={filterRef}
             type="search"
@@ -312,7 +312,7 @@ export function CatalogTree({ catalog, route, preferences, filterRef, onInsert }
                 aria-label={t("catalog.fold", { name: t("catalog.pinned") })}
                 onClick={() => setPinnedOpen((open) => !open)}
               >
-                <Icon name="chevron-right" className={styles.chevron} />
+                <BrandIcon name="chevron-right" className={styles.chevron} />
               </button>
               <span className={styles.overline}>{t("catalog.pinned")}</span>
               <span className={styles.groupCount}>{pinned.length}</span>
@@ -329,7 +329,7 @@ export function CatalogTree({ catalog, route, preferences, filterRef, onInsert }
                       aria-current={tableKey(table) === selectedTable ? "page" : undefined}
                       title={tableKey(table)}
                     >
-                      <Icon name="table" className={styles.kind} />
+                      <BrandIcon name="table" className={styles.kind} />
                       <span className={styles.name}>
                         <span className={styles.dim}>{table.database}.</span>
                         {table.name}
@@ -368,12 +368,12 @@ export function CatalogTree({ catalog, route, preferences, filterRef, onInsert }
                     aria-label={t("catalog.fold", { name: row.label })}
                     onClick={() => toggle(row.key)}
                   >
-                    <Icon name="chevron-right" className={styles.chevron} />
+                    <BrandIcon name="chevron-right" className={styles.chevron} />
                   </button>
                 ) : (
                   <span className={styles.spacer} />
                 )}
-                {row.kind !== "layer" ? <Icon name={row.kind === "database" ? "database" : "table"} className={styles.kind} /> : null}
+                {row.kind !== "layer" ? <BrandIcon name={row.kind === "database" ? "database" : "table"} className={styles.kind} /> : null}
                 <a
                   data-name
                   className={styles.name}

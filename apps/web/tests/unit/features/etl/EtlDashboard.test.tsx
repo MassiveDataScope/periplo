@@ -1,6 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nextProvider } from "react-i18next";
+import { NoticeCenter } from "@massivedatascope/loom-front/core";
+import { NoticesContext } from "../../../../src/app/notices";
 import type { Dependencies } from "../../../../src/app/dependencies";
 import { GROUP_BY_NEEDS } from "../../../../src/app/etl-routes";
 import { appHistory } from "../../../../src/app/history";
@@ -12,9 +14,11 @@ import { POLL_MS, type Etl, type EtlList, type FlowRun, type RunningRun } from "
 import type { EtlStatus } from "../../../../src/features/etl/useEtlStatus";
 
 const i18n = await createI18n();
+const notices = new NoticeCenter();
 
 afterEach(() => {
   cleanup();
+  notices.clear();
   appHistory.dispose();
   vi.useRealTimers();
 });
@@ -128,7 +132,7 @@ function renderDashboard(partial: Omit<EtlList, "running" | "running_truncated">
   const POST = vi.fn().mockResolvedValue({ data: { ...etlC, schedule_inactive: false } });
   render(
     <I18nextProvider i18n={i18n}>
-      <ListedDashboard dependencies={{ client: { GET, POST } } as unknown as Dependencies} status={status} />
+      <ListedDashboard dependencies={{ client: { api: { GET, POST } } } as unknown as Dependencies} status={status} />
     </I18nextProvider>,
   );
   return { GET, POST };
@@ -139,7 +143,11 @@ function ListedDashboard({ dependencies, status }: { readonly dependencies: Depe
   const section = useEtlSection(dependencies, { kind: "etl" }, status);
   if (section === null) throw new Error("the ETL section expected");
   const { active, archived, runsNow, reload } = section;
-  return <EtlDashboard dependencies={dependencies} status={status} list={active} archived={archived} runsNow={runsNow} onListChanged={reload} />;
+  return (
+    <NoticesContext value={notices}>
+      <EtlDashboard dependencies={dependencies} status={status} list={active} archived={archived} runsNow={runsNow} onListChanged={reload} />
+    </NoticesContext>
+  );
 }
 
 /** A region of the page by the start of its heading ("Needs attention" for "Needs attention · 3"). */
@@ -591,7 +599,7 @@ describe("EtlDashboard polling", () => {
     });
     render(
       <I18nextProvider i18n={i18n}>
-        <ListedDashboard dependencies={{ client: { GET, POST: vi.fn() } } as unknown as Dependencies} status={enabled} />
+        <ListedDashboard dependencies={{ client: { api: { GET, POST: vi.fn() } } } as unknown as Dependencies} status={enabled} />
       </I18nextProvider>,
     );
     await act(async () => {

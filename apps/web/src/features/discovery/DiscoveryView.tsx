@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, ErrorNotice, Panel, Progress, StatusBar } from "@periplo/core/ui";
+import { Button, ErrorNotice, Panel, Progress, StatusBar } from "@massivedatascope/loom-front/ui";
 import type { Loadable } from "../../api/loadable";
 import type { TranslationKey } from "../../i18n";
 import { formatCount } from "../../i18n/format";

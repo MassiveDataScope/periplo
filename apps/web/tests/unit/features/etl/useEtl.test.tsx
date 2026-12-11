@@ -1,4 +1,4 @@
-import { ApiError } from "@periplo/core/api";
+import { ApiError } from "@massivedatascope/loom-front/core";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Dependencies } from "../../../../src/app/dependencies";
@@ -20,7 +20,7 @@ import {
 type Get = ReturnType<typeof vi.fn>;
 
 function fakeDependencies(GET: Get): Dependencies {
-  return { client: { GET } } as unknown as Dependencies;
+  return { client: { api: { GET } } } as unknown as Dependencies;
 }
 
 const run: FlowRun = {
@@ -253,7 +253,7 @@ describe("useEtlList", () => {
 describe("useSchedule", () => {
   it("resumes a schedule with a POST to the resume route, then says the ETL changed", async () => {
     const POST = vi.fn().mockResolvedValue({ data: { ...etl, schedule_inactive: false } });
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useSchedule(dependencies, "daily-orders", onChanged));
     await act(async () => {
@@ -267,7 +267,7 @@ describe("useSchedule", () => {
 
   it("pauses a schedule with a POST to the pause route, then says the ETL changed", async () => {
     const POST = vi.fn().mockResolvedValue({ data: etl });
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useSchedule(dependencies, "daily-orders", onChanged));
     await act(async () => {
@@ -280,7 +280,7 @@ describe("useSchedule", () => {
   it("keeps the API's error, and says nothing changed, when the request fails", async () => {
     const error = new ApiError({ status: 403, code: "etl_operate_disabled", message: "Operating ETLs is disabled" });
     const POST = vi.fn().mockRejectedValue(error);
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useSchedule(dependencies, "daily-orders", onChanged));
     await act(async () => {
@@ -296,7 +296,7 @@ describe("useArchive", () => {
 
   it("archives with a POST to the archive route, then says the ETL changed and that it was archived", async () => {
     const POST = vi.fn().mockResolvedValue({ data: { name: "daily-orders", archived: mark } });
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useArchive(dependencies, "daily-orders", onChanged));
     let done = false;
@@ -310,7 +310,7 @@ describe("useArchive", () => {
 
   it("restores with a POST to the restore route", async () => {
     const POST = vi.fn().mockResolvedValue({ data: { name: "daily-orders", archived: null } });
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useArchive(dependencies, "daily-orders", onChanged));
     await act(async () => {
@@ -323,7 +323,7 @@ describe("useArchive", () => {
   it("keeps the API's error, says nothing changed and that it was not archived, when the request fails", async () => {
     const error = new ApiError({ status: 403, code: "forbidden", message: "Not allowed" });
     const POST = vi.fn().mockRejectedValue(error);
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useArchive(dependencies, "daily-orders", onChanged));
     let done = true;
@@ -340,7 +340,7 @@ describe("useArchive", () => {
 describe("useRunControl", () => {
   it("cancels a run with a POST to its cancel route, forced when asked, then says it changed", async () => {
     const POST = vi.fn().mockResolvedValue({ data: detail("CANCELLING") });
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useRunControl(dependencies, "run-1", onChanged));
     await act(async () => {
@@ -357,7 +357,7 @@ describe("useRunControl", () => {
   it("retries a run with a POST to its retry route, and keeps the API's refusal", async () => {
     const refusal = new ApiError({ status: 409, code: "etl_run_not_retryable", message: "Only a failed or crashed run can be retried" });
     const POST = vi.fn().mockRejectedValue(refusal);
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const { result } = renderHook(() => useRunControl(dependencies, "run-1", vi.fn()));
     let done = true;
     await act(async () => {
@@ -375,7 +375,7 @@ describe("useCancelRuns", () => {
     const POST = vi.fn((_path: string, { params }: { params: { path: { id: string } } }) =>
       params.path.id === "b" ? Promise.reject(refusal) : Promise.resolve({ data: detail("CANCELLED") }),
     );
-    const dependencies = { client: { POST } } as unknown as Dependencies;
+    const dependencies = { client: { api: { POST } } } as unknown as Dependencies;
     const onChanged = vi.fn();
     const { result } = renderHook(() => useCancelRuns(dependencies, onChanged));
     let failed: readonly string[] = [];

@@ -12,7 +12,7 @@ coverage:
       default:
         informational: true
 
-# One flag per project. The Node uploads are flagged with their directory name (web, core).
+# One flag per project. The Node upload is flagged with its directory name (web).
 flags:
   api:
     paths:
@@ -20,9 +20,6 @@ flags:
   web:
     paths:
       - apps/web/
-  core:
-    paths:
-      - packages/core/
 
 # coverage.xml names the API files relative to apps/api/src; the Node lcov paths
 # already arrive prefixed with their workspace directory.

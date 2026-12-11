@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorNotice } from "@periplo/core/ui";
+import { ErrorNotice } from "@massivedatascope/loom-front/ui";
 import type { Dependencies } from "../../app/dependencies";
 import { formatClock } from "../../i18n/format";
 import type { StuckRun } from "./attention";

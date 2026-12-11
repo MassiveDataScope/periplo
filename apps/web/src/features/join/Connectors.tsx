@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import type { TypeFamily } from "@periplo/core/ui";
+import type { TypeFamily } from "@massivedatascope/loom-front/ui";
 import styles from "./JoinWorkspace.module.css";
 
 export interface ConnectorLink {

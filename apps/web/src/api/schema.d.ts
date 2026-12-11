@@ -397,7 +397,7 @@ export interface components {
             };
             error?: components["schemas"]["QueryError"] | null;
         };
-        /** @description Normalised client-side by @periplo/core/api; never inspected by screens. */
+        /** @description Normalised client-side by @massivedatascope/loom-front; never inspected by screens. */
         ErrorEnvelope: {
             [key: string]: unknown;
         };

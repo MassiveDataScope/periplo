@@ -1,4 +1,4 @@
-import { isIdentifierName, typeFamily } from "@periplo/core/ui";
+import { Column, ColumnType } from "@massivedatascope/loom-front/ui";
 import { qualifiedName, quoteIdentifier } from "../../../api/sql";
 import type { Grain } from "../../charts/gaps";
 
@@ -11,10 +11,11 @@ export const BUCKETS = 20;
 const DAY = 86_400_000;
 
 export function distributionKind(column: string, type: string): DistributionKind | null {
-  const family = typeFamily(type);
+  const parsed = new Column(column, ColumnType.parse(type));
+  const family = parsed.type.family;
   if (family === "nested") return null;
   if (family === "temporal") return "timeline";
-  if ((family === "integer" || family === "decimal") && !isIdentifierName(column)) return "histogram";
+  if ((family === "integer" || family === "decimal") && !parsed.isIdentifier) return "histogram";
   return "values";
 }
 
@@ -90,5 +91,5 @@ export function cardinality(profile: ColumnProfile): "unique" | "high" | "low" {
 
 /** Whether a column must be sized up before it is grouped. Buckets and dates are bounded; so is a boolean. */
 export function needsProfile(kind: DistributionKind, type: string): boolean {
-  return kind === "values" && typeFamily(type) !== "boolean";
+  return kind === "values" && ColumnType.parse(type).family !== "boolean";
 }

@@ -1,4 +1,4 @@
-import type { ExecutionStatus } from "@periplo/core/ui";
+import type { ExecutionStatus } from "../status-swatch";
 import type { TimedStep } from "./run-times";
 import { isEmphasised, worseStatus } from "./statuses";
 import { clipSpan, EMPHASISED_BAR_WIDTH, MIN_BAR_WIDTH, widen, type TimeScale } from "./time-scale";
