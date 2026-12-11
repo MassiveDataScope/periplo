@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read # the planner reads the pull request of each merged commit
-    uses: MassiveDataScope/loom-actions/.github/workflows/release-on-label.yml@162f79c6b75e77b9f090df823db968cbb93fa817 # v1.13.3
+    uses: MassiveDataScope/loom-actions/.github/workflows/release-on-label.yml@033ef60f1830af7fcbe06e116513a95d47c4f3b9 # v1.15.0
     with:
       build-distribution: true
       package-name: periplo
