@@ -48,7 +48,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: MassiveDataScope/loom-actions/.github/workflows/image-release.yml@162f79c6b75e77b9f090df823db968cbb93fa817 # v1.13.3
+    uses: MassiveDataScope/loom-actions/.github/workflows/image-release.yml@033ef60f1830af7fcbe06e116513a95d47c4f3b9 # v1.15.0
     with:
       version: ${{ needs.release.outputs.version }}
       expected-sha: ${{ github.event.pull_request.merge_commit_sha || inputs.merge_sha }}
